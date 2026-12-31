@@ -44,17 +44,17 @@
         .tap-target:active { opacity: 0.6; }
 
         #info-container { position: absolute; top: 35px; left: 35px; z-index: 4; text-shadow: 0px 2px 8px rgba(0, 0, 0, 0.6); display: flex; flex-direction: column; align-items: center; width: auto; transition: transform 2s ease-in-out; }
-        #clock-flex-wrapper { display: flex; flex-direction: column; align-items: center; width: 100%; margin-left: 0; }
-        .hours-style, .minutes-style { font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 6.5rem; letter-spacing: -2px; display: block; line-height: 0.85; transition: color 0.5s, font-family 0.5s; width: 100%; text-align: center; margin-left: 0; } 
+        #clock-flex-wrapper { display: flex; flex-direction: column; align-items: center; width: 100%; }
+        .hours-style, .minutes-style { font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 6.5rem; letter-spacing: -2px; display: block; line-height: 0.85; transition: color 0.5s, font-family 0.5s; width: 100%; text-align: center; } 
         .hours-style { color: #F4B41A; } .minutes-style { color: #ffffff; margin-top: 4px; }
         #date-solar-top { font-size: 1.4rem; font-weight: 700; color: #ffffff; margin-top: 14px; white-space: nowrap; text-align: center; }
         #date-lunar-top { font-size: 1.4rem; font-weight: 700; color: #ffffff; margin-top: 4px; white-space: nowrap; text-align: center; }
         .highlight-yellow { color: #F4B41A; font-weight: 700; }
 
         #top-right-wrapper { position: absolute; top: 35px; right: 45px; z-index: 4; display: flex; flex-direction: column; align-items: center; gap: 8px; text-shadow: 0px 2px 5px rgba(0,0,0,0.6); transition: transform 2s ease-in-out; }
-        #right-env-container { display: flex; flex-direction: column; align-items: center; margin-right: 0; width: auto; }
+        #right-env-container { display: flex; flex-direction: column; align-items: center; width: auto; }
         .env-rotating-item { padding: 0; background: transparent; white-space: nowrap; transition: opacity 0.5s ease; color: rgba(255, 255, 255, 0.95); font-weight: 600; text-align: center; display: flex; justify-content: center; align-items: center;}
-        #temp-wrapper { position: relative; display: inline-flex; align-items: flex-start; justify-content: center; flex-shrink: 0; margin-left: 0; text-align: center; margin-right: 0; width: auto; } 
+        #temp-wrapper { position: relative; display: inline-flex; align-items: flex-start; justify-content: center; flex-shrink: 0; text-align: center; width: auto; } 
         #weather-val { font-family: 'Montserrat', sans-serif; font-weight: 700; color: #ffffff; letter-spacing: -2px; line-height: 0.8; font-size: 3.8rem; display: inline-block; }
         .degree-symbol { position: absolute; font-weight: 700; color: #ffffff; font-size: 1.5rem; top: 0; right: -18px; }
 
@@ -62,7 +62,7 @@
         @keyframes pulseGlow { 0% { opacity: 0.8; } 50% { opacity: 1; } 100% { opacity: 0.8; } }
 
         #bottom-container { position: absolute; bottom: 35px; left: 35px; right: 35px; z-index: 4; display: flex; flex-direction: row; align-items: flex-end; justify-content: space-between; text-shadow: 0px 2px 8px rgba(0, 0, 0, 0.7); gap: 30px; transition: transform 2s ease-in-out; }
-        #bottom-left-events { display: flex; flex-direction: column; align-items: flex-start; gap: 3px; flex-shrink: 0; }
+        #bottom-left-events { display: flex; flex-direction: column; align-items: flex-start; gap: 3px; flex-shrink: 0; margin-bottom: 34px; }
         .event-header { font-size: 1.1rem; color: #F4B41A; font-weight: 700; text-align: left; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 2px; cursor: pointer; }
         .event-item { font-size: 1.15rem; color: rgba(255, 255, 255, 0.95); font-weight: 600; text-align: left; padding: 4px 12px; border-radius: 4px; background: rgba(0, 0, 0, 0.4); margin-bottom: 2px; display: inline-block;}
         .event-passed { opacity: 0.35; font-size: 1rem; }
@@ -75,45 +75,59 @@
         .death-highlight { color: #ff9500; font-weight: 700; }
         .death-event-passed { color: #a1a1a1; font-weight: 500; opacity: 0.6; }
 
-        .modal-base { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); background: rgba(0, 0, 0, 0.94); backdrop-filter: blur(15px); padding: 22px; border-radius: 16px; border: 1px solid #F4B41A; z-index: 10001; display: none; flex-direction: column; gap: 12px; width: 420px; max-width: 92vw; max-height: 88vh; box-shadow: 0px 10px 40px rgba(0,0,0,0.85); cursor: default; }
+        #settings-btn { position: absolute; bottom: 10px; left: 12px; z-index: 1001; background: rgba(0,0,0,0.68); color: #F4B41A; border: 1px solid rgba(244,180,26,0.7); border-radius: 999px; padding: 7px 14px; font-size: 0.9rem; font-weight: 700; cursor: pointer; box-shadow: 0 3px 12px rgba(0,0,0,0.45); }
+        #settings-btn:active { opacity: 0.7; }
+
+        .modal-base { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); background: rgba(10, 10, 12, 0.96); backdrop-filter: blur(15px); padding: 18px 20px; border-radius: 16px; border: 1px solid #F4B41A; z-index: 10006; display: none; flex-direction: column; gap: 10px; width: 460px; max-width: 94vw; max-height: 86vh; overflow: hidden; box-shadow: 0px 10px 40px rgba(0,0,0,0.88); cursor: default; }
         .show-modal { display: flex !important; }
-        .modal-title { color: #F4B41A; font-weight: 700; font-size: 1.2rem; text-align: center; text-transform: uppercase; letter-spacing: 1px; }
-        .list-item { color: #fff; padding: 8px 6px; border-bottom: 1px solid rgba(255,255,255,0.15); font-size: 0.98rem; font-weight: 500; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+        .modal-title { color: #F4B41A; font-weight: 700; font-size: 1.15rem; text-align: center; text-transform: uppercase; letter-spacing: 1px; flex-shrink: 0; }
+        .tab-bar { display: flex; gap: 6px; flex-shrink: 0; }
+        .tab-btn { flex: 1; padding: 8px 6px; border-radius: 8px; border: 1px solid rgba(244,180,26,0.45); background: rgba(255,255,255,0.06); color: #fff; font-weight: 700; font-size: 0.9rem; cursor: pointer; }
+        .tab-btn.active { background: #F4B41A; color: #000; border-color: #F4B41A; }
+        .tab-panel { display: none; flex-direction: column; gap: 10px; flex: 1; min-height: 0; }
+        .tab-panel.active { display: flex; }
+
+        .list-item { color: #fff; padding: 8px 6px; border-bottom: 1px solid rgba(255,255,255,0.15); font-size: 0.96rem; font-weight: 500; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
         .list-item:last-child { border-bottom: none; }
-        #list-content { overflow-y: auto; max-height: 42vh; padding-right: 6px; }
+        #list-content { overflow-y: auto; flex: 1; min-height: 110px; max-height: 36vh; padding-right: 6px; }
+        #general-content { overflow-y: auto; flex: 1; max-height: 48vh; display: flex; flex-direction: column; gap: 10px; padding-right: 4px; }
         .btn-del-item { background: rgba(255,51,102,0.2); color: #ff6b8b; border: 1px solid #ff6b8b; border-radius: 6px; padding: 4px 10px; font-size: 0.85rem; font-weight: 700; cursor: pointer; flex-shrink: 0; }
-        .add-row { display: grid; grid-template-columns: 64px 64px 1fr auto; gap: 6px; }
+        .add-row { display: grid; grid-template-columns: 64px 64px 1fr auto; gap: 6px; flex-shrink: 0; }
         .mini-input { background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.3); color: #fff; padding: 9px 8px; border-radius: 8px; font-size: 0.92rem; width: 100%; outline: none; }
         .mini-btn { background: #F4B41A; color: #000; border: none; border-radius: 8px; padding: 9px 12px; font-weight: 700; cursor: pointer; font-size: 0.9rem; white-space: nowrap; }
         
-        .loc-input { background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.3); color: #fff; padding: 12px 15px; border-radius: 8px; font-size: 1.05rem; width: 100%; outline: none; font-family: inherit; font-weight: 500;}
+        .field-group { display: flex; flex-direction: column; gap: 4px; }
+        .field-label { color: #F4B41A; font-size: 0.84rem; font-weight: 700; }
+        .field-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+        .loc-input { background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.3); color: #fff; padding: 10px 12px; border-radius: 8px; font-size: 0.96rem; width: 100%; outline: none; font-family: inherit; font-weight: 500; }
+        .loc-input option { background: #1a1a1d; color: #fff; }
         .loc-input::placeholder { color: #aaa; font-weight: 400; }
         .loc-input:focus { border-color: #F4B41A; background: rgba(255,255,255,0.15); }
-        .loc-btns { display: flex; gap: 10px; margin-top: 5px; }
-        .loc-btn { flex: 1; padding: 12px; font-weight: 700; border-radius: 8px; cursor: pointer; border: none; font-size: 1rem; transition: transform 0.1s;}
+        .loc-btns { display: flex; gap: 10px; flex-shrink: 0; }
+        .loc-btn { flex: 1; padding: 11px; font-weight: 700; border-radius: 8px; cursor: pointer; border: none; font-size: 0.95rem; transition: transform 0.1s; }
         .loc-btn:active { transform: scale(0.95); }
         .btn-save { background: #F4B41A; color: #000; }
         .btn-default { background: transparent; color: #fff; border: 1px solid #fff; }
-        
-        .btn-close-modal { background: rgba(255,255,255,0.1); color: #fff; font-weight: 600; border: 1px solid rgba(255,255,255,0.3); font-size: 1rem; text-align: center; margin-top: 4px; padding: 11px; cursor: pointer; border-radius: 8px; transition: all 0.2s; }
-        .btn-close-modal:active { background: rgba(255,255,255,0.2); }
+        .btn-close-modal { background: rgba(255,255,255,0.14); color: #fff; font-weight: 700; border: 1px solid rgba(255,255,255,0.4); font-size: 0.96rem; text-align: center; padding: 11px; cursor: pointer; border-radius: 8px; flex-shrink: 0; }
         
         #toast-msg { position: absolute; top: 15%; left: 50%; transform: translateX(-50%); background: rgba(0, 0, 0, 0.85); color: #F4B41A; border: 1px solid #F4B41A; padding: 12px 24px; border-radius: 8px; font-size: 1.2rem; font-weight: 700; z-index: 10000; opacity: 0; pointer-events: none; transition: opacity 0.5s ease; text-align: center; box-shadow: 0px 4px 15px rgba(0,0,0,0.5); }
         #toast-msg.show { opacity: 1; }
 
-        #night-clock-box { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); display: none; z-index: 4; text-shadow: none; transition: transform 2s ease-in-out; }
+        #night-exit-btn { display: none; position: fixed; top: 24px; right: 28px; z-index: 10005; background: rgba(255,149,0,0.18); color: #FF9500; border: 1.5px solid #FF9500; border-radius: 999px; padding: 10px 18px; font-size: 1rem; font-weight: 700; cursor: pointer; }
+        .night-active #night-exit-btn { display: block; }
+
+        #night-clock-box { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); display: none; z-index: 10002; text-shadow: none; transition: transform 2s ease-in-out; }
         .night-active #white-border-bg { background-color: #000000 !important; opacity: 1 !important; } 
-        .night-active #photo-container, .night-active #bottom-container, .night-active #top-right-wrapper, .night-active #info-container { display: none !important; }
+        .night-active #photo-container, .night-active #bottom-container, .night-active #top-right-wrapper, .night-active #info-container, .night-active #center-pause-zone, .night-active #settings-btn { display: none !important; }
         .night-active #frame-wrapper { background-color: transparent !important; box-shadow: none !important; border-color: transparent !important; }
         .night-active #night-clock-box { display: flex; align-items: center; justify-content: center; flex-direction: row; }
         .night-hours, .night-minutes { font-family: 'Tourney', cursive !important; font-weight: 600 !important; color: #FF9500 !important; font-size: 46vmin; line-height: 0.9; margin: 0 1vmin; letter-spacing: -2vmin; }
 
         @media (orientation: portrait) {
             .hours-style, .minutes-style { font-size: 7.5rem; text-align: center; } 
-            #date-solar-top { font-size: 1.6rem; text-align: center; } 
-            #date-lunar-top { font-size: 1.6rem; text-align: center; }
+            #date-solar-top, #date-lunar-top { font-size: 1.6rem; text-align: center; } 
             #bottom-container { flex-direction: column; align-items: stretch; gap: 15px; }
-            #bottom-left-events { align-items: flex-start; max-width: 100%; width: 100%; }
+            #bottom-left-events { align-items: flex-start; max-width: 100%; width: 100%; margin-bottom: 0; }
             #bottom-right-text { text-align: right; align-items: flex-end; margin-left: 0; width: 100%; }
             #quote-row { font-size: 1.15rem; line-height: 1.45; text-align: right; }
             .night-active #night-clock-box { flex-direction: column; }
@@ -126,6 +140,8 @@
     <img id="outer-blur-bg" src="">
     <div id="white-border-bg"></div>
 
+    <button id="night-exit-btn" ontouchstart="handleAction(event, 'night')" onclick="handleAction(event, 'night')">☀️ THOÁT ĐÊM</button>
+
     <div id="frame-wrapper">
         <div id="photo-container">
             <div id="group1" class="slide-group active"><img id="bg1" class="background-blur"><img id="fg1" class="foreground-image"></div>
@@ -134,6 +150,8 @@
         <div class="overlay"></div>
         <div id="brightness-overlay"></div>
         <div id="toast-msg">Thông báo</div>
+
+        <button id="settings-btn" class="tap-target" ontouchstart="handleAction(event, 'open_settings')" onclick="handleAction(event, 'open_settings')">⚙ CÀI ĐẶT</button>
 
         <div id="center-pause-zone" ontouchstart="handleAction(event, 'toggle_pause')" onclick="handleAction(event, 'toggle_pause')">
             <div id="pause-status-btn">TẠM DỪNG</div>
@@ -154,7 +172,7 @@
         </div>
 
         <div id="top-right-wrapper">
-            <div id="right-env-container" class="tap-target" ontouchstart="handleAction(event, 'open_location')" onclick="handleAction(event, 'open_location')"></div>
+            <div id="right-env-container" class="tap-target" ontouchstart="handleAction(event, 'open_general')" onclick="handleAction(event, 'open_general')"></div>
             <div id="temp-wrapper" class="tap-target" ontouchstart="handleAction(event, 'next')" onclick="handleAction(event, 'next')">
                 <span id="weather-val">--</span><span class="degree-symbol">°</span>
             </div>
@@ -166,31 +184,83 @@
                 <span id="quote-row">Đang tải và đồng bộ hệ thống dữ liệu điện toán đám mây...</span>
             </div>
         </div>
-        
-        <div id="location-modal" class="modal-base">
-            <div class="modal-title">CÀI ĐẶT VỊ TRÍ</div>
-            <input type="text" id="loc-name" class="loc-input" placeholder="Tên địa phương (VD: Tân Lập)">
-            <input type="text" inputmode="decimal" id="loc-lat" class="loc-input" placeholder="Vĩ độ (Chấm hoặc phẩy đều được)">
-            <input type="text" inputmode="decimal" id="loc-lon" class="loc-input" placeholder="Kinh độ (VD: 108.0694)">
-            <div class="loc-btns">
-                <button class="loc-btn btn-save" ontouchstart="saveLocation(); event.preventDefault();" onclick="saveLocation()">LƯU</button>
-                <button class="loc-btn btn-default" ontouchstart="defaultLocation(); event.preventDefault();" onclick="defaultLocation()">MẶC ĐỊNH</button>
-            </div>
-            <button class="btn-close-modal" ontouchstart="closeLocationModal(); event.preventDefault();" onclick="closeLocationModal()">ĐÓNG (HỦY VÀ THOÁT)</button>
-        </div>
 
-        <div id="list-modal" class="modal-base">
-            <div id="list-title" class="modal-title">DANH SÁCH</div>
-            <div class="add-row">
-                <input type="number" id="ev-day" class="mini-input" min="1" max="31" placeholder="Ngày">
-                <input type="number" id="ev-month" class="mini-input" min="1" max="12" placeholder="Tháng">
-                <input type="text" id="ev-name" class="mini-input" placeholder="Họ tên">
-                <button class="mini-btn" onclick="addEventItem()">+ Thêm</button>
+        <div id="settings-modal" class="modal-base">
+            <div id="settings-title" class="modal-title">CÀI ĐẶT KHUNG ẢNH</div>
+            <div class="tab-bar">
+                <button id="tab-birth" class="tab-btn active" onclick="switchSettingsTab('birth')">🎂 Sinh nhật</button>
+                <button id="tab-death" class="tab-btn" onclick="switchSettingsTab('death')">🕯️ Ngày giỗ</button>
+                <button id="tab-general" class="tab-btn" onclick="switchSettingsTab('general')">⚙ Chung</button>
             </div>
-            <div id="list-content"></div>
-            <div class="loc-btns">
-                <button class="loc-btn btn-default" onclick="resetEventsFromDrive()">Khôi phục Drive</button>
-                <button class="btn-close-modal" style="flex:1; margin-top:0;" ontouchstart="closeListModal(); event.preventDefault();" onclick="closeListModal()">ĐÓNG BẢNG</button>
+
+            <div id="panel-events" class="tab-panel active">
+                <div class="add-row">
+                    <input type="number" id="ev-day" class="mini-input" min="1" max="31" placeholder="Ngày">
+                    <input type="number" id="ev-month" class="mini-input" min="1" max="12" placeholder="Tháng">
+                    <input type="text" id="ev-name" class="mini-input" placeholder="Họ tên">
+                    <button class="mini-btn" onclick="addEventItem()">+ Thêm</button>
+                </div>
+                <div id="list-content"></div>
+                <div class="loc-btns">
+                    <button class="loc-btn btn-default" onclick="resetEventsFromDrive()">Khôi phục Drive</button>
+                    <button class="btn-close-modal" style="flex:1;" ontouchstart="closeSettingsModal(); event.preventDefault();" onclick="closeSettingsModal()">ĐÓNG</button>
+                </div>
+            </div>
+
+            <div id="panel-general" class="tab-panel">
+                <div id="general-content">
+                    <div class="field-group">
+                        <span class="field-label">Tên địa phương (thời tiết)</span>
+                        <input type="text" id="loc-name" class="loc-input" placeholder="VD: Tân Lập">
+                    </div>
+                    <div class="field-row-2">
+                        <div class="field-group">
+                            <span class="field-label">Vĩ độ (Lat)</span>
+                            <input type="text" inputmode="decimal" id="loc-lat" class="loc-input" placeholder="12.6792">
+                        </div>
+                        <div class="field-group">
+                            <span class="field-label">Kinh độ (Lon)</span>
+                            <input type="text" inputmode="decimal" id="loc-lon" class="loc-input" placeholder="108.0694">
+                        </div>
+                    </div>
+                    <div class="field-row-2">
+                        <div class="field-group">
+                            <span class="field-label">Giờ chuyển Sáng</span>
+                            <select id="cfg-wake-hour" class="loc-input">
+                                <option value="4">04:00</option>
+                                <option value="5">05:00</option>
+                                <option value="6">06:00</option>
+                                <option value="7">07:00</option>
+                                <option value="8">08:00</option>
+                                <option value="9">09:00</option>
+                            </select>
+                        </div>
+                        <div class="field-group">
+                            <span class="field-label">Giờ chuyển Đêm</span>
+                            <select id="cfg-night-hour" class="loc-input">
+                                <option value="19">19:00</option>
+                                <option value="20">20:00</option>
+                                <option value="21">21:00</option>
+                                <option value="22">22:00</option>
+                                <option value="23">23:00</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="field-group">
+                        <span class="field-label">Thời gian chuyển ảnh</span>
+                        <select id="cfg-interval" class="loc-input">
+                            <option value="0">3 phút / ảnh</option>
+                            <option value="1">5 phút / ảnh</option>
+                            <option value="2">10 phút / ảnh</option>
+                            <option value="3">15 phút / ảnh</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="loc-btns">
+                    <button class="loc-btn btn-save" onclick="saveGeneralSettings()">LƯU CÀI ĐẶT</button>
+                    <button class="loc-btn btn-default" onclick="resetGeneralDefaults()">MẶC ĐỊNH</button>
+                </div>
+                <button class="btn-close-modal" ontouchstart="closeSettingsModal(); event.preventDefault();" onclick="closeSettingsModal()">ĐÓNG</button>
             </div>
         </div>
     </div>
@@ -198,19 +268,21 @@
     <script>
         var SECRET_ENCODED = 'QUl6YVN5REwyRm1VQzkxMUtBTnFwN3VPbnZKcU5xVHltb1R2SkxF'; var API_KEY = atob(SECRET_ENCODED); var FOLDER_ID = '1QhGT1YELkvE0Xlvv_mMS1-TwNgr_W21s'; 
         var images = ['https://images.unsplash.com/photo-1506744626753-14002fa88301?q=80&w=2048&auto=format&fit=crop']; 
-        var currentIndex = 0; var slideInterval; var toastTimeout; var locationModalTimeout; var listModalTimeout;
+        var currentIndex = 0; var slideInterval; var toastTimeout; var settingsModalTimeout;
         var audioCtx = null; var isGroup1Active = true; var audioUnlocked = false; var forceNightMode = null; 
         
         var globalAQI = "--", globalHum = "--", globalRain = "--", globalSunrise = "--", globalSunset = "--"; 
         var globalUV = "--", globalAlt = "--", globalWind = "--";
         var envDisplayIndex = 0; 
         var windowDeathList = []; 
-        var currentListType = 'birth';
+        var currentSettingsTab = 'birth';
         
         var bX1 = 0, bY1 = 0; var bX2 = 0, bY2 = 0; var bX3 = 0, bY3 = 0;
         var stepSeconds = [180, 300, 600, 900]; 
-        var currentIntervalIdx = 1; 
-        var wakeUpHour = localStorage.getItem('wakeUpHour') ? parseInt(localStorage.getItem('wakeUpHour')) : 6;
+        var currentIntervalIdx = localStorage.getItem('intervalIdx') ? parseInt(localStorage.getItem('intervalIdx'), 10) : 1;
+        if (isNaN(currentIntervalIdx) || currentIntervalIdx < 0 || currentIntervalIdx >= stepSeconds.length) currentIntervalIdx = 1;
+        var wakeUpHour = localStorage.getItem('wakeUpHour') ? parseInt(localStorage.getItem('wakeUpHour'), 10) : 6;
+        var nightStartHour = localStorage.getItem('nightStartHour') ? parseInt(localStorage.getItem('nightStartHour'), 10) : 21;
         
         var loadMorningMusicFlag = false; var clock8AMMusicFlag = false; var clock14PMMusicFlag = false; var clock18PMMusicFlag = false; var lastBirthdayCheckDate = null; 
         var hourlyChimePlayed = false; 
@@ -330,11 +402,9 @@
                 try { var data = JSON.parse(responseText); if (data.files && data.files.length > 0) downloadConfigFile(data.files[0].id); } catch (e) {}
             }, function() {});
         }
-
         function downloadConfigFile(fileId) {
             createDriveXhr('https://www.googleapis.com/drive/v3/files/' + fileId + '?alt=media&key=' + API_KEY, function(text) { parseConfigText(text); }, function() {});
         }
-
         function parseConfigText(text) {
             var lines = text.split('\n'); var section = "";
             var tempB = [], tempA = [], tempF = [], tempS = [], tempQ = [];
@@ -373,25 +443,96 @@
         function playHappyBirthday() { if (!audioCtx) try{audioCtx=new(window.AudioContext||window.webkitAudioContext)()}catch(e){} if(audioCtx&&audioCtx.state==='suspended')audioCtx.resume(); var t=audioCtx.currentTime; var tp=0.45; function p(f,d){playNote(f,t,d*tp,'triangle');t+=d*tp;} p(261.63,0.75);p(261.63,0.25);p(293.66,1);p(261.63,1);p(349.23,1);p(329.63,2);p(261.63,0.75);p(261.63,0.25);p(293.66,1);p(261.63,1);p(392,1);p(349.23,2);p(261.63,0.75);p(261.63,0.25);p(523.25,1);p(440,1);p(349.23,1);p(329.63,1);p(293.66,2);p(466.16,0.75);p(466.16,0.25);p(440,1);p(349.23,1);p(392,1);p(349.23,2); }
         function playSadChime() { if (!audioCtx) try{audioCtx=new(window.AudioContext||window.webkitAudioContext)()}catch(e){} if(audioCtx&&audioCtx.state==='suspended')audioCtx.resume(); var t=audioCtx.currentTime; playNote(146.83,t,4,'sine'); playNote(164.81,t+1,3,'sine'); playNote(174.61,t+2,3,'sine'); playNote(220,t+3,5,'sine'); }
 
-        function openLocationModal() { document.getElementById('loc-name').value=clientLocalName; document.getElementById('loc-lat').value=clientLatitude; document.getElementById('loc-lon').value=clientLongitude; document.getElementById('location-modal').classList.add('show-modal'); if(locationModalTimeout)clearTimeout(locationModalTimeout); locationModalTimeout=setTimeout(closeLocationModal,120000); }
-        function closeLocationModal() { document.getElementById('location-modal').classList.remove('show-modal'); }
-        function saveLocation() { var n=document.getElementById('loc-name').value.trim(); var lat=parseFloat(document.getElementById('loc-lat').value.replace(',','.')); var lon=parseFloat(document.getElementById('loc-lon').value.replace(',','.')); if(n&&!isNaN(lat)&&!isNaN(lon)){closeLocationModal();clientLocalName=n;clientLatitude=lat;clientLongitude=lon;localStorage.setItem('myName',n);localStorage.setItem('myLat',lat);localStorage.setItem('myLon',lon);showToast("📍 Đã lưu vị trí: "+n);globalAQI="--";updateWeatherAndAQI();updateDynamicContentBySlide();}else{alert("Vui lòng nhập tọa độ bằng số!");} }
-        function defaultLocation() { closeLocationModal(); localStorage.removeItem('myName'); localStorage.removeItem('myLat'); localStorage.removeItem('myLon'); clientLocalName=defaultLocalName; clientLatitude=defaultLatitude; clientLongitude=defaultLongitude; showToast("📍 Đã khôi phục vị trí mặc định"); globalAQI="--"; updateWeatherAndAQI(); updateDynamicContentBySlide(); }
+        function openSettingsModal(tab) {
+            currentSettingsTab = tab || 'birth';
+            switchSettingsTab(currentSettingsTab);
+            document.getElementById('settings-modal').classList.add('show-modal');
+            if(settingsModalTimeout) clearTimeout(settingsModalTimeout);
+            settingsModalTimeout = setTimeout(closeSettingsModal, 180000);
+        }
+        function closeSettingsModal() { document.getElementById('settings-modal').classList.remove('show-modal'); }
+
+        function switchSettingsTab(tab) {
+            currentSettingsTab = tab;
+            document.getElementById('tab-birth').classList.toggle('active', tab === 'birth');
+            document.getElementById('tab-death').classList.toggle('active', tab === 'death');
+            document.getElementById('tab-general').classList.toggle('active', tab === 'general');
+            document.getElementById('panel-events').classList.toggle('active', tab === 'birth' || tab === 'death');
+            document.getElementById('panel-general').classList.toggle('active', tab === 'general');
+
+            if (tab === 'birth' || tab === 'death') {
+                document.getElementById('settings-title').innerText = tab === 'birth' ? "DANH SÁCH SINH NHẬT" : "DANH SÁCH NGÀY GIỖ";
+                renderEventListModal();
+            } else {
+                document.getElementById('settings-title').innerText = "CÀI ĐẶT CHUNG";
+                document.getElementById('loc-name').value = clientLocalName;
+                document.getElementById('loc-lat').value = clientLatitude;
+                document.getElementById('loc-lon').value = clientLongitude;
+                document.getElementById('cfg-wake-hour').value = String(wakeUpHour);
+                document.getElementById('cfg-night-hour').value = String(nightStartHour);
+                document.getElementById('cfg-interval').value = String(currentIntervalIdx);
+            }
+        }
 
         function renderEventListModal() {
-            var arr = currentListType === 'birth' ? birthdays : anniversaries;
-            document.getElementById('list-title').innerText = currentListType === 'birth' ? "DANH SÁCH SINH NHẬT" : "DANH SÁCH NGÀY GIỖ";
+            var arr = currentSettingsTab === 'birth' ? birthdays : anniversaries;
             var sorted = arr.slice().sort(function(a,b){ return a.m-b.m || a.d-b.d; });
             document.getElementById('list-content').innerHTML = sorted.length ? sorted.map(function(item){
                 var idx = arr.indexOf(item);
-                return '<div class="list-item"><span>' + item.d + '/' + item.m + (currentListType==='birth'?'':' ÂL') + ' - ' + item.name + '</span><button class="btn-del-item" onclick="deleteEventItem(' + idx + ')">Xóa</button></div>';
+                return '<div class="list-item"><span>' + item.d + '/' + item.m + (currentSettingsTab==='birth'?'':' ÂL') + ' - ' + item.name + '</span><button class="btn-del-item" onclick="deleteEventItem(' + idx + ')">Xóa</button></div>';
             }).join('') : '<div class="list-item">Chưa có dữ liệu.</div>';
         }
-        function showAllLists(type) { currentListType = type; renderEventListModal(); document.getElementById('list-modal').classList.add('show-modal'); if(listModalTimeout)clearTimeout(listModalTimeout); listModalTimeout=setTimeout(closeListModal,120000); }
-        function closeListModal() { document.getElementById('list-modal').classList.remove('show-modal'); }
-        function addEventItem() { var d=parseInt(document.getElementById('ev-day').value,10); var m=parseInt(document.getElementById('ev-month').value,10); var name=document.getElementById('ev-name').value.trim(); if(isNaN(d)||d<1||d>31||isNaN(m)||m<1||m>12||!name){showToast("⚠️ Nhập đủ Ngày, Tháng, Tên!");return;} var target=currentListType==='birth'?birthdays:anniversaries; target.push({d:d,m:m,name:name}); saveJsonStorage(currentListType==='birth'?'customBirthdays':'customAnniversaries',target); document.getElementById('ev-day').value=document.getElementById('ev-month').value=document.getElementById('ev-name').value=''; renderEventListModal(); updateClock(); updateDynamicContentBySlide(); showToast("✅ Đã lưu!"); }
-        function deleteEventItem(idx) { var target=currentListType==='birth'?birthdays:anniversaries; if(idx<0||idx>=target.length)return; target.splice(idx,1); saveJsonStorage(currentListType==='birth'?'customBirthdays':'customAnniversaries',target); renderEventListModal(); updateClock(); updateDynamicContentBySlide(); showToast("🗑 Đã xóa!"); }
-        function resetEventsFromDrive() { localStorage.removeItem('customBirthdays'); localStorage.removeItem('customAnniversaries'); applyMergedEvents(); renderEventListModal(); updateClock(); updateDynamicContentBySlide(); showToast("☁️ Đã khôi phục từ Drive!"); }
+        function addEventItem() {
+            var d = parseInt(document.getElementById('ev-day').value,10);
+            var m = parseInt(document.getElementById('ev-month').value,10);
+            var name = document.getElementById('ev-name').value.trim();
+            if(isNaN(d)||d<1||d>31||isNaN(m)||m<1||m>12||!name){ showToast("⚠️ Nhập đủ Ngày, Tháng, Tên!"); return; }
+            var target = currentSettingsTab === 'birth' ? birthdays : anniversaries;
+            target.push({d:d,m:m,name:name});
+            saveJsonStorage(currentSettingsTab === 'birth' ? 'customBirthdays' : 'customAnniversaries', target);
+            document.getElementById('ev-day').value = document.getElementById('ev-month').value = document.getElementById('ev-name').value = '';
+            renderEventListModal(); updateClock(); updateDynamicContentBySlide(); showToast("✅ Đã lưu!");
+        }
+        function deleteEventItem(idx) {
+            var target = currentSettingsTab === 'birth' ? birthdays : anniversaries;
+            if(idx<0||idx>=target.length) return;
+            target.splice(idx,1);
+            saveJsonStorage(currentSettingsTab === 'birth' ? 'customBirthdays' : 'customAnniversaries', target);
+            renderEventListModal(); updateClock(); updateDynamicContentBySlide(); showToast("🗑 Đã xóa!");
+        }
+        function resetEventsFromDrive() {
+            localStorage.removeItem('customBirthdays'); localStorage.removeItem('customAnniversaries');
+            applyMergedEvents(); renderEventListModal(); updateClock(); updateDynamicContentBySlide(); showToast("☁️ Đã khôi phục từ Drive!");
+        }
+
+        function saveGeneralSettings() {
+            var n = document.getElementById('loc-name').value.trim();
+            var lat = parseFloat(document.getElementById('loc-lat').value.replace(',', '.'));
+            var lon = parseFloat(document.getElementById('loc-lon').value.replace(',', '.'));
+            var wH = parseInt(document.getElementById('cfg-wake-hour').value, 10);
+            var nH = parseInt(document.getElementById('cfg-night-hour').value, 10);
+            var intIdx = parseInt(document.getElementById('cfg-interval').value, 10);
+            if (!n || isNaN(lat) || isNaN(lon)) { showToast("⚠️ Vui lòng nhập đúng tên & tọa độ!"); return; }
+            clientLocalName = n; clientLatitude = lat; clientLongitude = lon;
+            wakeUpHour = wH; nightStartHour = nH; forceNightMode = null;
+            localStorage.setItem('myName', n); localStorage.setItem('myLat', lat); localStorage.setItem('myLon', lon);
+            localStorage.setItem('wakeUpHour', wakeUpHour); localStorage.setItem('nightStartHour', nightStartHour);
+            localStorage.setItem('intervalIdx', intIdx);
+            changeIntervalMode(intIdx + 1);
+            globalAQI = "--"; updateWeatherAndAQI(); updateClock(); updateDynamicContentBySlide();
+            closeSettingsModal();
+            showToast("✅ Đã lưu cài đặt khung ảnh!");
+        }
+        function resetGeneralDefaults() {
+            localStorage.removeItem('myName'); localStorage.removeItem('myLat'); localStorage.removeItem('myLon');
+            localStorage.removeItem('wakeUpHour'); localStorage.removeItem('nightStartHour'); localStorage.removeItem('intervalIdx');
+            clientLocalName = defaultLocalName; clientLatitude = defaultLatitude; clientLongitude = defaultLongitude;
+            wakeUpHour = 6; nightStartHour = 21; currentIntervalIdx = 1; forceNightMode = null;
+            changeIntervalMode(currentIntervalIdx + 1);
+            switchSettingsTab('general');
+            globalAQI = "--"; updateWeatherAndAQI(); updateClock(); updateDynamicContentBySlide();
+            showToast("🔄 Đã khôi phục mặc định!");
+        }
 
         function handleAction(e, action) {
             e.preventDefault(); e.stopPropagation();
@@ -400,12 +541,11 @@
             if (action === 'night') toggleNightMode();
             else if (action === 'style') { currentStyleIdx=(currentStyleIdx+1)%clockStyles.length; applyClockStyle(); showToast("✨ Phong cách: "+(currentStyleIdx+1)+"/30"); }
             else if (action === 'wakeup') { wakeUpHour=wakeUpHour>=8?5:wakeUpHour+1; localStorage.setItem('wakeUpHour',wakeUpHour); showToast("🌅 Cài chuyển Sáng: "+wakeUpHour+":00"); updateClock(); }
-            else if (action === 'interval') { currentIntervalIdx=(currentIntervalIdx+1)%stepSeconds.length; changeIntervalMode(currentIntervalIdx+1); showToast("⏳ Đổi thời gian ảnh: "+(stepSeconds[currentIntervalIdx]/60)+" Phút"); }
+            else if (action === 'interval') { currentIntervalIdx=(currentIntervalIdx+1)%stepSeconds.length; localStorage.setItem('intervalIdx',currentIntervalIdx); changeIntervalMode(currentIntervalIdx+1); showToast("⏳ Đổi thời gian ảnh: "+(stepSeconds[currentIntervalIdx]/60)+" Phút"); }
             else if (action === 'next') { if(isSlideshowPaused){isSlideshowPaused=false;changeIntervalMode(currentIntervalIdx+1);} forceNextSlide(); }
-            else if (action === 'chime') { chimeTestState=(chimeTestState+1)%4; localStorage.setItem('chimeTestState',chimeTestState); if(chimeTestState===0){showToast("🔔 Đã BẬT Chuông báo hằng giờ");playSolemnChime();} else if(chimeTestState===1)showToast("🔕 Đã TẮT Chuông báo hằng giờ"); else if(chimeTestState===2){showToast("🎂 Thử nhạc: Sinh Nhật");playHappyBirthday();} else{showToast("🕯️ Thử nhạc: Đám Giỗ");playSadChime();} }
-            else if (action === 'open_location') openLocationModal();
-            else if (action === 'show_birth') showAllLists('birth');
-            else if (action === 'show_death') showAllLists('death');
+            else if (action === 'open_settings' || action === 'show_birth') openSettingsModal('birth');
+            else if (action === 'show_death') openSettingsModal('death');
+            else if (action === 'open_general') openSettingsModal('general');
             else if (action === 'toggle_pause') { var b=document.getElementById('pause-status-btn'); if(isSlideshowPaused){isSlideshowPaused=false;changeIntervalMode(currentIntervalIdx+1);b.innerText="▶ TIẾP TỤC";}else{isSlideshowPaused=true;if(slideInterval)clearInterval(slideInterval);b.innerText="⏸ TẠM DỪNG";} b.classList.add('show-status'); if(pauseStatusTimeout)clearTimeout(pauseStatusTimeout); pauseStatusTimeout=setTimeout(function(){b.classList.remove('show-status');},5000); }
         }
 
@@ -423,7 +563,7 @@
 
         function renderEvents(sMonth, lMonth, sDay, lDay) {
             var currentBirths = birthdays.filter(function(b){return b.m===sMonth;}).sort(function(a,b){return a.d-b.d;});
-            var leftHtml = currentBirths.length ? '<div class="event-header tap-target" ontouchstart="handleAction(event, \'chime\')" onclick="handleAction(event, \'chime\')">SINH NHẬT</div>' + currentBirths.map(function(b){ var diff=b.d-sDay; var cls="event-item"; var txt=b.d+"/"+b.m+" "+b.name; if(diff<0)cls+=" event-passed"; else if(diff===0){cls+=" event-today-birth";txt+=" (Hôm nay!)";} else if(diff<=3){cls+=" event-urgent";txt+=" (Còn "+diff+" ngày)";} return '<div class="'+cls+'">'+txt+'</div>'; }).join('') : '';
+            var leftHtml = currentBirths.length ? '<div class="event-header">SINH NHẬT</div>' + currentBirths.map(function(b){ var diff=b.d-sDay; var cls="event-item"; var txt=b.d+"/"+b.m+" "+b.name; if(diff<0)cls+=" event-passed"; else if(diff===0){cls+=" event-today-birth";txt+=" (Hôm nay!)";} else if(diff<=3){cls+=" event-urgent";txt+=" (Còn "+diff+" ngày)";} return '<div class="'+cls+'">'+txt+'</div>'; }).join('') : '';
             var el = document.getElementById('bottom-left-events'); if(el && el.innerHTML !== leftHtml) el.innerHTML = leftHtml;
             windowDeathList = anniversaries.filter(function(a){return a.m===lMonth;}).sort(function(a,b){return a.d-b.d;}).map(function(a){ var diff=a.d-lDay; var txt="Giỗ "+a.name.split(" (")[0]+" ("+a.d+"/"+a.m+" ÂL)"; if(diff<0)return '<span class="death-event-passed">'+txt+'</span>'; if(diff===0)txt="Hôm nay "+txt; else if(diff<=3)txt="Còn "+diff+" ngày đến "+txt; return '<span class="death-highlight">'+txt+'</span>'; });
         }
@@ -441,7 +581,7 @@
             document.getElementById('hr-node').innerText=hs; document.getElementById('min-node').innerText=ms;
             var nHr=document.getElementById('night-hr-node'); nHr.innerText=(window.innerWidth>window.innerHeight)?(hs+":"):hs; document.getElementById('night-min-node').innerText=ms;
             var isNight=document.body.classList.contains('night-active');
-            if(forceNightMode===null){ var shouldNight=(h>=21||h<wakeUpHour); if(shouldNight&&!isNight){document.body.classList.add('night-active');document.getElementById('brightness-overlay').style.background='rgba(0,0,0,0.5)';}else if(!shouldNight&&isNight){document.body.classList.remove('night-active');document.getElementById('brightness-overlay').style.background='rgba(0,0,0,0)';} }
+            if(forceNightMode===null){ var shouldNight=(h>=nightStartHour||h<wakeUpHour); if(shouldNight&&!isNight){document.body.classList.add('night-active');document.getElementById('brightness-overlay').style.background='rgba(0,0,0,0.5)';}else if(!shouldNight&&isNight){document.body.classList.remove('night-active');document.getElementById('brightness-overlay').style.background='rgba(0,0,0,0)';} }
             var l=getLunarDateInfo(now); var days=['CN','Th 2','Th 3','Th 4','Th 5','Th 6','Th 7'];
             document.getElementById('date-solar-top').innerHTML='<span class="highlight-yellow">'+days[now.getDay()]+'</span> '+now.getDate()+'/'+(now.getMonth()+1);
             document.getElementById('date-lunar-top').innerHTML='<span class="highlight-yellow">AL</span> '+l.day+'/'+l.month+(l.isLeap?' (N)':'');
