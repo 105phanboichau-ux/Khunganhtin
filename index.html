@@ -36,7 +36,6 @@
         .overlay { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.15); z-index: 3; pointer-events: none; }
         #brightness-overlay { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0); z-index: 998; pointer-events: none; transition: background 0.5s ease; }
         
-        /* 🔥 VÙNG TRỐNG GIỮA MÀN HÌNH ĐỂ BẤM TẠM DỪNG */
         #center-pause-zone { position: absolute; top: 25%; bottom: 25%; left: 25%; right: 25%; z-index: 999; cursor: pointer; display: flex; align-items: center; justify-content: center; }
         #pause-status-btn { background: rgba(0,0,0,0.7); color: #F4B41A; font-weight: 700; font-size: 1.5rem; padding: 15px 30px; border-radius: 50px; border: 2px solid #F4B41A; opacity: 0; pointer-events: none; transition: opacity 0.3s ease; text-transform: uppercase; letter-spacing: 2px; box-shadow: 0px 5px 20px rgba(0,0,0,0.5); }
         #pause-status-btn.show-status { opacity: 1; }
@@ -44,7 +43,6 @@
         .tap-target { -webkit-tap-highlight-color: transparent; outline: none; border: none; background: transparent; cursor: pointer; transition: opacity 0.2s; }
         .tap-target:active { opacity: 0.6; }
 
-        /* CỘT TRÁI TRÊN (GIỜ LỊCH CĂN GIỮA) */
         #info-container { position: absolute; top: 35px; left: 35px; z-index: 4; text-shadow: 0px 2px 8px rgba(0, 0, 0, 0.6); display: flex; flex-direction: column; align-items: center; width: auto; transition: transform 2s ease-in-out; }
         #clock-flex-wrapper { display: flex; flex-direction: column; align-items: center; width: 100%; margin-left: 0; }
         .hours-style, .minutes-style { font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 6.5rem; letter-spacing: -2px; display: block; line-height: 0.85; transition: color 0.5s, font-family 0.5s; width: 100%; text-align: center; margin-left: 0; } 
@@ -53,7 +51,6 @@
         #date-lunar-top { font-size: 1.4rem; font-weight: 700; color: #ffffff; margin-top: 4px; white-space: nowrap; text-align: center; }
         .highlight-yellow { color: #F4B41A; font-weight: 700; }
 
-        /* CỘT PHẢI TRÊN (NHIỆT ĐỘ CĂN GIỮA THỜI TIẾT) */
         #top-right-wrapper { position: absolute; top: 35px; right: 45px; z-index: 4; display: flex; flex-direction: column; align-items: center; gap: 8px; text-shadow: 0px 2px 5px rgba(0,0,0,0.6); transition: transform 2s ease-in-out; }
         #right-env-container { display: flex; flex-direction: column; align-items: center; margin-right: 0; width: auto; }
         .env-rotating-item { padding: 0; background: transparent; white-space: nowrap; transition: opacity 0.5s ease; color: rgba(255, 255, 255, 0.95); font-weight: 600; text-align: center; display: flex; justify-content: center; align-items: center;}
@@ -64,7 +61,6 @@
         @-webkit-keyframes pulseGlow { 0% { opacity: 0.8; } 50% { opacity: 1; } 100% { opacity: 0.8; } }
         @keyframes pulseGlow { 0% { opacity: 0.8; } 50% { opacity: 1; } 100% { opacity: 0.8; } }
 
-        /* KHU VỰC ĐÁY */
         #bottom-container { position: absolute; bottom: 35px; left: 35px; right: 35px; z-index: 4; display: flex; flex-direction: row; align-items: flex-end; justify-content: space-between; text-shadow: 0px 2px 8px rgba(0, 0, 0, 0.7); gap: 30px; transition: transform 2s ease-in-out; }
         #bottom-left-events { display: flex; flex-direction: column; align-items: flex-start; gap: 3px; flex-shrink: 0; }
         .event-header { font-size: 1.1rem; color: #F4B41A; font-weight: 700; text-align: left; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 2px; cursor: pointer; }
@@ -79,7 +75,6 @@
         .death-highlight { color: #ff9500; font-weight: 700; }
         .death-event-passed { color: #a1a1a1; font-weight: 500; opacity: 0.6; }
 
-        /* BẢNG MODAL CHUNG */
         .modal-base { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); background: rgba(0, 0, 0, 0.9); backdrop-filter: blur(15px); padding: 25px; border-radius: 16px; border: 1px solid #F4B41A; z-index: 10001; display: none; flex-direction: column; gap: 15px; width: 340px; box-shadow: 0px 10px 40px rgba(0,0,0,0.8); }
         .show-modal { display: flex !important; }
         .modal-title { color: #F4B41A; font-weight: 700; font-size: 1.3rem; text-align: center; margin-bottom: 5px; text-transform: uppercase; letter-spacing: 1px; }
@@ -96,14 +91,12 @@
         .btn-save { background: #F4B41A; color: #000; }
         .btn-default { background: transparent; color: #fff; border: 1px solid #fff; }
         
-        /* 🔥 CẢI TIẾN NÚT ĐÓNG BẢNG XUỐNG DƯỚI RÕ RÀNG */
         .btn-close-modal { background: rgba(255,255,255,0.1); color: #fff; font-weight: 600; border: 1px solid rgba(255,255,255,0.3); font-size: 1rem; text-align: center; margin-top: 5px; padding: 12px; cursor: pointer; border-radius: 8px; transition: all 0.2s; }
         .btn-close-modal:active { background: rgba(255,255,255,0.2); }
         
         #toast-msg { position: absolute; top: 15%; left: 50%; transform: translateX(-50%); background: rgba(0, 0, 0, 0.85); color: #F4B41A; border: 1px solid #F4B41A; padding: 12px 24px; border-radius: 8px; font-size: 1.2rem; font-weight: 700; z-index: 10000; opacity: 0; pointer-events: none; transition: opacity 0.5s ease; text-align: center; box-shadow: 0px 4px 15px rgba(0,0,0,0.5); }
         #toast-msg.show { opacity: 1; }
 
-        /* ĐỒNG HỒ BAN ĐÊM */
         #night-clock-box { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); display: none; z-index: 4; text-shadow: none; transition: transform 2s ease-in-out; }
         .night-active #white-border-bg { background-color: #000000 !important; opacity: 1 !important; } 
         .night-active #photo-container, .night-active #bottom-container, .night-active #top-right-wrapper, .night-active #info-container { display: none !important; }
@@ -111,7 +104,6 @@
         .night-active #night-clock-box { display: flex; align-items: center; justify-content: center; flex-direction: row; }
         .night-hours, .night-minutes { font-family: 'Tourney', cursive !important; font-weight: 600 !important; color: #FF9500 !important; font-size: 46vmin; line-height: 0.9; margin: 0 1vmin; letter-spacing: -2vmin; }
 
-        /* MÀN HÌNH DỌC IPAD */
         @media (orientation: portrait) {
             .hours-style, .minutes-style { font-size: 7.5rem; text-align: center; } 
             #date-solar-top { font-size: 1.6rem; text-align: center; } 
@@ -198,7 +190,7 @@
         var audioCtx = null; var isGroup1Active = true; var audioUnlocked = false; var forceNightMode = null; 
         
         var globalAQI = "--", globalHum = "--", globalRain = "--", globalSunrise = "--", globalSunset = "--"; 
-        var globalUV = "--", globalAlt = "--";
+        var globalUV = "--", globalAlt = "--", globalWind = "--";
         var envDisplayIndex = 0; 
         var windowDeathList = []; 
         
@@ -210,10 +202,9 @@
         var loadMorningMusicFlag = false; var clock8AMMusicFlag = false; var clock14PMMusicFlag = false; var clock18PMMusicFlag = false; var lastBirthdayCheckDate = null; 
         var hourlyChimePlayed = false; 
 
-        // 🔥 BIẾN MỚI CHO TÍNH NĂNG CHUÔNG & TẠM DỪNG
         var isSlideshowPaused = false;
         var pauseStatusTimeout;
-        var chimeTestState = parseInt(localStorage.getItem('chimeTestState')) || 0; // 0: Chuông thường, 1: Im lặng, 2: Nhạc Sinh Nhật, 3: Nhạc Đám Giỗ
+        var chimeTestState = parseInt(localStorage.getItem('chimeTestState')) || 0;
         
         var clockStyles = [
             { f: "'Montserrat', sans-serif", hc: "#F4B41A", mc: "#ffffff", fw: 700 }, { f: "'Montserrat', sans-serif", hc: "#ffffff", mc: "#F4B41A", fw: 700 },
@@ -249,6 +240,44 @@
             [2029, 0, 16, 11, "Mậu Thân"], [2029, 1, 15, 12, "Mậu Thân"], [2029, 2, 13, 1, "Kỷ Dậu"], [2029, 3, 15, 2, "Kỷ Dậu"], [2029, 4, 13, 3, "Kỷ Dậu"], [2029, 5, 13, 4, "Kỷ Dậu"], [2029, 6, 11, 5, "Kỷ Dậu"], [2029, 7, 11, 6, "Kỷ Dậu"], [2029, 8, 10, 7, "Kỷ Dậu"], [2029, 9, 8, 8, "Kỷ Dậu"], [2029, 10, 8, 9, "Kỷ Dậu"], [2029, 11, 7, 10, "Kỷ Dậu"],
             [2030, 0, 6, 11, "Kỷ Dậu"], [2030, 1, 5, 12, "Kỷ Dậu"], [2030, 2, 3, 1, "Canh Tuất"], [2030, 3, 5, 2, "Canh Tuất"], [2030, 4, 3, 3, "Canh Tuất"], [2030, 5, 2, 4, "Canh Tuất"], [2030, 6, 1, 5, "Canh Tuất"], [2030, 6, 30, 6, "Canh Tuất"], [2030, 7, 30, 7, "Canh Tuất"], [2030, 8, 29, 8, "Canh Tuất"], [2030, 9, 27, 9, "Canh Tuất"], [2030, 10, 27, 10, "Canh Tuất"], [2030, 11, 26, 11, "Canh Tuất"]
         ];
+
+        function getLunarDateInfo(dateObj) {
+            var checkTime = new Date(dateObj.getFullYear(), dateObj.getMonth(), dateObj.getDate(), 0, 0, 0);
+            var activeIdx = 0;
+            for (var i = 0; i < phases.length; i++) {
+                var d = new Date(phases[i][0], phases[i][1], phases[i][2], 0, 0, 0);
+                if (checkTime >= d) activeIdx = i;
+                else break;
+            }
+            var activePhase = phases[activeIdx];
+            var prevPhase = activeIdx > 0 ? phases[activeIdx - 1] : null;
+            var startDate = new Date(activePhase[0], activePhase[1], activePhase[2], 0, 0, 0);
+            var day = Math.floor((checkTime - startDate) / (1000 * 60 * 60 * 24)) + 1;
+            var month = activePhase[3];
+            var canChi = activePhase[4];
+            var isLeap = !!(prevPhase && prevPhase[3] === month && prevPhase[4] === canChi);
+            return { day: day, month: month, isLeap: isLeap, canChi: canChi };
+        }
+
+        function createDriveXhr(url, onSuccess, onFail) {
+            var xhr = new XMLHttpRequest();
+            xhr.timeout = 10000;
+            xhr.open('GET', url, true);
+            if (xhr.overrideMimeType) xhr.overrideMimeType('text/plain; charset=utf-8');
+            xhr.ontimeout = function() { if (onFail) onFail('timeout'); };
+            xhr.onerror = function() { if (onFail) onFail('error'); };
+            xhr.onreadystatechange = function() {
+                if (xhr.readyState === 4) {
+                    if (xhr.status === 200) {
+                        if (onSuccess) onSuccess(xhr.responseText);
+                    } else if (onFail) {
+                        onFail('status_' + xhr.status);
+                    }
+                }
+            };
+            xhr.send();
+            return xhr;
+        }
 
         function getEnvColor(type, val) {
             var strVal = String(val); 
@@ -317,21 +346,19 @@
         function fetchConfigFromDrive() {
             var query = encodeURIComponent("'" + FOLDER_ID + "' in parents and name = 'cauhinh.txt' and trashed = false");
             var url = 'https://www.googleapis.com/drive/v3/files?q=' + query + '&key=' + API_KEY + '&fields=files(id)';
-            var xhr = new XMLHttpRequest(); xhr.open('GET', url, true);
-            xhr.onreadystatechange = function() {
-                if (xhr.readyState === 4 && xhr.status === 200) {
-                    var data = JSON.parse(xhr.responseText);
+            createDriveXhr(url, function(responseText) {
+                try {
+                    var data = JSON.parse(responseText);
                     if (data.files && data.files.length > 0) { downloadConfigFile(data.files[0].id); }
-                }
-            }; xhr.send();
+                } catch (e) {}
+            }, function() {});
         }
 
         function downloadConfigFile(fileId) {
             var url = 'https://www.googleapis.com/drive/v3/files/' + fileId + '?alt=media&key=' + API_KEY;
-            var xhr = new XMLHttpRequest(); xhr.open('GET', url, true);
-            if (xhr.overrideMimeType) xhr.overrideMimeType('text/plain; charset=utf-8');
-            xhr.onreadystatechange = function() { if (xhr.readyState === 4 && xhr.status === 200) { parseConfigText(xhr.responseText); } };
-            xhr.send();
+            createDriveXhr(url, function(text) {
+                parseConfigText(text);
+            }, function() {});
         }
 
         function parseConfigText(text) {
@@ -422,15 +449,14 @@
             p(466.16, 0.75); p(466.16, 0.25); p(440.00, 1); p(349.23, 1); p(392.00, 1); p(349.23, 2);
         }
 
-        /* THÊM BÀI NHẠC ĐÁM GIỖ BẰNG SÓNG ÂM (Tùy chỉnh giai điệu buồn/trầm) */
         function playSadChime() {
             if (!audioCtx) { try { audioCtx = new (window.AudioContext || window.webkitAudioContext)(); } catch(e){} }
             if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
             var t = audioCtx.currentTime;
-            playNote(146.83, t, 4.0, 'sine');      // D3
-            playNote(164.81, t + 1.0, 3.0, 'sine'); // E3
-            playNote(174.61, t + 2.0, 3.0, 'sine'); // F3
-            playNote(220.00, t + 3.0, 5.0, 'sine'); // A3 (Kéo dài)
+            playNote(146.83, t, 4.0, 'sine');
+            playNote(164.81, t + 1.0, 3.0, 'sine');
+            playNote(174.61, t + 2.0, 3.0, 'sine');
+            playNote(220.00, t + 3.0, 5.0, 'sine');
         }
 
         function openLocationModal() {
@@ -440,8 +466,6 @@
             document.getElementById('loc-lon').value = clientLongitude;
             modal.classList.add('show-modal');
             if (locationModalTimeout) clearTimeout(locationModalTimeout);
-            
-            // 🔥 TĂNG THỜI GIAN ĐÓNG BẢNG TỰ ĐỘNG LÊN 120 GIÂY
             locationModalTimeout = setTimeout(closeLocationModal, 120000); 
         }
 
@@ -482,19 +506,19 @@
             content.innerHTML = "";
             if(type === 'birth') {
                 title.innerText = "DANH SÁCH SINH NHẬT";
-                birthdays.sort(function(a,b){return a.m-b.m || a.d-b.d;}).forEach(function(b) {
+                var sortedBirths = birthdays.slice().sort(function(a,b){return a.m-b.m || a.d-b.d;});
+                sortedBirths.forEach(function(b) {
                     content.innerHTML += '<div class="list-item">' + b.d + '/' + b.m + ' - ' + b.name + '</div>';
                 });
             } else {
                 title.innerText = "DANH SÁCH NGÀY GIỖ";
-                anniversaries.sort(function(a,b){return a.m-b.m || a.d-b.d;}).forEach(function(a) {
+                var sortedAnniversaries = anniversaries.slice().sort(function(a,b){return a.m-b.m || a.d-b.d;});
+                sortedAnniversaries.forEach(function(a) {
                     content.innerHTML += '<div class="list-item">' + a.d + '/' + a.m + ' ÂL - ' + a.name + '</div>';
                 });
             }
             modal.classList.add('show-modal');
             if(listModalTimeout) clearTimeout(listModalTimeout);
-            
-            // 🔥 TĂNG THỜI GIAN ĐÓNG BẢNG LÊN 120 GIÂY
             listModalTimeout = setTimeout(closeListModal, 120000); 
         }
         function closeListModal() { document.getElementById('list-modal').classList.remove('show-modal'); }
@@ -525,16 +549,14 @@
                 showToast("⏳ Đổi thời gian ảnh: " + mins + " Phút");
             }
             else if (action === 'next') { 
-                // Khi khách bấm đổi ảnh, nếu đang Tạm dừng thì tự động bật lại Tiếp Tục
                 if (isSlideshowPaused) {
                     isSlideshowPaused = false;
                     changeIntervalMode(currentIntervalIdx + 1);
                 }
                 forceNextSlide(); 
             }
-            // 🔥 NÂNG CẤP VÒNG LẶP CHUÔNG (CHIME TEST STATE)
             else if (action === 'chime') { 
-                chimeTestState = (chimeTestState + 1) % 4; // Trạng thái: 0, 1, 2, 3
+                chimeTestState = (chimeTestState + 1) % 4;
                 localStorage.setItem('chimeTestState', chimeTestState);
                 
                 if (chimeTestState === 0) {
@@ -553,23 +575,18 @@
             else if (action === 'open_location') { openLocationModal(); }
             else if (action === 'show_birth') { showAllLists('birth'); }
             else if (action === 'show_death') { showAllLists('death'); }
-            
-            // 🔥 XỬ LÝ TÍNH NĂNG TẠM DỪNG / TIẾP TỤC
             else if (action === 'toggle_pause') {
                 var btnStatus = document.getElementById('pause-status-btn');
                 if (isSlideshowPaused) {
-                    // Đang dừng -> Bật lại
                     isSlideshowPaused = false;
                     changeIntervalMode(currentIntervalIdx + 1);
                     btnStatus.innerText = "▶ TIẾP TỤC";
                 } else {
-                    // Đang chạy -> Dừng
                     isSlideshowPaused = true;
                     if (slideInterval) clearInterval(slideInterval);
                     btnStatus.innerText = "⏸ TẠM DỪNG";
                 }
                 
-                // Hiện nút lên 5 giây rồi tắt
                 btnStatus.classList.add('show-status');
                 if(pauseStatusTimeout) clearTimeout(pauseStatusTimeout);
                 pauseStatusTimeout = setTimeout(function() { 
@@ -585,11 +602,9 @@
             if (body.classList.contains('night-active')) { 
                 forceNightMode = false; body.classList.remove('night-active'); showToast("☀️ Chào ngày mới!"); 
                 document.getElementById('brightness-overlay').style.background = 'rgba(0,0,0,0)';
-                syncDriveData(); 
             } else { 
                 forceNightMode = true; body.classList.add('night-active'); showToast("🌙 Chúc ngủ ngon!"); 
                 document.getElementById('brightness-overlay').style.background = 'rgba(0,0,0,0.5)';
-                syncDriveData(); 
             }
             applyDynamicPositions();
         }
@@ -732,18 +747,16 @@
                 else if (!shouldBeNight && isNightModeToggled) { document.body.classList.remove('night-active'); document.getElementById('brightness-overlay').style.background = 'rgba(0,0,0,0)';}
             }
 
-            var checkTime = new Date(now.getFullYear(), now.getMonth(), now.getDate(), 0, 0, 0); var activePhase = phases[0];
-            for (var i = 0; i < phases.length; i++) { var d = new Date(phases[i][0], phases[i][1], phases[i][2], 0, 0, 0); if (checkTime >= d) activePhase = phases[i]; else break; }
-            var startDate = new Date(activePhase[0], activePhase[1], activePhase[2], 0, 0, 0);
-            var currentLunarDay = Math.floor((checkTime - startDate) / (1000 * 60 * 60 * 24)) + 1;
-            var currentLunarMonth = (activePhase[1] === 0 ? 12 : activePhase[1]);
+            var lunarInfo = getLunarDateInfo(now);
+            var currentLunarDay = lunarInfo.day;
+            var currentLunarMonth = lunarInfo.month;
 
             var shortDays = ['CN', 'Th 2', 'Th 3', 'Th 4', 'Th 5', 'Th 6', 'Th 7'];
             var solarHtml = '<span class="highlight-yellow">' + shortDays[now.getDay()] + '</span> ' + now.getDate() + '/' + (now.getMonth() + 1);
             var solarNode = document.getElementById('date-solar-top');
             if(solarNode.innerHTML !== solarHtml) solarNode.innerHTML = solarHtml;
 
-            var lunarHtml = '<span class="highlight-yellow">AL</span> ' + currentLunarDay + '/' + currentLunarMonth;
+            var lunarHtml = '<span class="highlight-yellow">AL</span> ' + currentLunarDay + '/' + currentLunarMonth + (lunarInfo.isLeap ? ' (N)' : '');
             var lunarNode = document.getElementById('date-lunar-top');
             if(lunarNode.innerHTML !== lunarHtml) lunarNode.innerHTML = lunarHtml;
 
@@ -751,7 +764,6 @@
             applyDynamicPositions();
             checkForBirthdayMusic('clock');
 
-            // 🔥 LOGIC KIỂM SOÁT TẮT/BẬT CHUÔNG HẰNG GIỜ DỰA TRÊN CHIME TEST STATE
             var isBirthday = false;
             if (birthdays.length > 0) {
                 for(var j=0; j<birthdays.length; j++) {
@@ -760,8 +772,6 @@
             }
             if (minutes === 0 && seconds === 0 && !hourlyChimePlayed) {
                 hourlyChimePlayed = true;
-                
-                // Trạng thái 0: Mới cho phép kêu chuông giờ
                 if (chimeTestState === 0 && !document.body.classList.contains('night-active')) {
                     if (!(isBirthday && (hours === 8 || hours === 14 || hours === 18 || hours === wakeUpHour))) {
                         playSolemnChime();
@@ -835,10 +845,9 @@
 
         function updateDynamicContentBySlide() {
             var now = new Date(); var currentSolarMonth = now.getMonth() + 1; var sDay = now.getDate();
-            var checkTime = new Date(now.getFullYear(), now.getMonth(), now.getDate(), 0, 0, 0); var activePhase = phases[0];
-            for (var i = 0; i < phases.length; i++) { var d = new Date(phases[i][0], phases[i][1], phases[i][2], 0, 0, 0); if (checkTime >= d) activePhase = phases[i]; else break; }
-            var currentLunarMonth = (activePhase[1] === 0 ? 12 : activePhase[1]);
-            var lDay = Math.floor((checkTime - new Date(activePhase[0], activePhase[1], activePhase[2], 0, 0, 0)) / (1000 * 60 * 60 * 24)) + 1;
+            var lunarInfo = getLunarDateInfo(now);
+            var currentLunarMonth = lunarInfo.month;
+            var lDay = lunarInfo.day;
 
             rotateWeatherDisplay();
 
@@ -889,57 +898,47 @@
         }
 
         function syncDriveData() {
-            var query = encodeURIComponent("'" + FOLDER_ID + "' in parents and name = 'cauhinh.txt' and trashed = false");
-            var url = 'https://www.googleapis.com/drive/v3/files?q=' + query + '&key=' + API_KEY + '&fields=files(id)';
-            var xhr = new XMLHttpRequest(); xhr.open('GET', url, true);
-            xhr.onreadystatechange = function() {
-                if (xhr.readyState === 4 && xhr.status === 200) {
-                    var data = JSON.parse(xhr.responseText);
-                    if (data.files && data.files.length > 0) { downloadConfigFile(data.files[0].id); }
-                }
-            };
-            xhr.send();
+            fetchConfigFromDrive();
 
             var imgQuery = encodeURIComponent("'" + FOLDER_ID + "' in parents and mimeType contains 'image/'");
             var imgUrl = 'https://www.googleapis.com/drive/v3/files?q=' + imgQuery + '&pageSize=1000&key=' + API_KEY + '&fields=files(id,createdTime)';
-            var xhrDrive = new XMLHttpRequest(); xhrDrive.open('GET', imgUrl, true);
-            xhrDrive.onreadystatechange = function() {
-                if (xhrDrive.readyState === 4) {
-                    if (xhrDrive.status === 200) {
-                        var data = JSON.parse(xhrDrive.responseText);
-                        if (data.files && data.files.length > 0) {
-                            var allImgs = [];
-                            var recentImgs = [];
-                            var twoDaysAgo = new Date(Date.now() - 48 * 60 * 60 * 1000); 
-                            
-                            for (var i = 0; i < data.files.length; i++) { 
-                                var imgPath = 'https://drive.google.com/thumbnail?id=' + data.files[i].id + '&sz=w2048';
-                                allImgs.push(imgPath);
-                                if (new Date(data.files[i].createdTime) >= twoDaysAgo) {
-                                    recentImgs.push(imgPath);
-                                }
+            createDriveXhr(imgUrl, function(responseText) {
+                try {
+                    var data = JSON.parse(responseText);
+                    if (data.files && data.files.length > 0) {
+                        var allImgs = [];
+                        var recentImgs = [];
+                        var twoDaysAgo = new Date(Date.now() - 48 * 60 * 60 * 1000); 
+                        
+                        for (var i = 0; i < data.files.length; i++) { 
+                            var imgPath = 'https://drive.google.com/thumbnail?id=' + data.files[i].id + '&sz=w2048';
+                            allImgs.push(imgPath);
+                            if (new Date(data.files[i].createdTime) >= twoDaysAgo) {
+                                recentImgs.push(imgPath);
                             }
+                        }
 
-                            function shuffleArray(arr) {
-                                var a = arr.slice();
-                                for (var k = a.length - 1; k > 0; k--) { var j = Math.floor(Math.random() * (k + 1)); var temp = a[k]; a[k] = a[j]; a[j] = temp; }
-                                return a;
-                            }
+                        function shuffleArray(arr) {
+                            var a = arr.slice();
+                            for (var k = a.length - 1; k > 0; k--) { var j = Math.floor(Math.random() * (k + 1)); var temp = a[k]; a[k] = a[j]; a[j] = temp; }
+                            return a;
+                        }
 
-                            if (recentImgs.length > 0) {
-                                images = shuffleArray(recentImgs).concat(shuffleArray(allImgs));
-                            } else {
-                                images = shuffleArray(allImgs);
-                            }
-                            
-                            currentIndex = 0;
-                            initSlideshow();
-                        } else { fallbackInit("Thư mục trống! Vui lòng tải ảnh lên Drive."); }
-                    } else {
-                        fallbackInit("Lỗi lấy dữ liệu đám mây. Đang dùng ảnh dự phòng...");
-                    }
+                        if (recentImgs.length > 0) {
+                            images = shuffleArray(recentImgs).concat(shuffleArray(allImgs));
+                        } else {
+                            images = shuffleArray(allImgs);
+                        }
+                        
+                        currentIndex = 0;
+                        initSlideshow();
+                    } else { fallbackInit("Thư mục trống! Vui lòng tải ảnh lên Drive."); }
+                } catch (e) {
+                    fallbackInit("Lỗi đọc dữ liệu đám mây. Đang dùng ảnh dự phòng...");
                 }
-            }; xhrDrive.send();
+            }, function() {
+                fallbackInit("Mạng chập chờn hoặc quá thời gian Drive. Đang dùng ảnh dự phòng...");
+            });
         }
 
         function fallbackInit(msg) {
@@ -989,7 +988,6 @@
 
         function initSlideshow() { applyClockStyle(); updateClock(); updateWeatherAndAQI(); loadAndDisplayImage(images[0], isGroup1Active ? 'group1' : 'group2', isGroup1Active ? 'bg1' : 'bg2', isGroup1Active ? 'fg1' : 'fg2'); changeIntervalMode(currentIntervalIdx + 1); }
         function goToNextSlide() { 
-            // Nếu hệ thống đang tạm dừng thì không làm gì cả
             if (isSlideshowPaused) return; 
 
             if(images.length <= 1) return; 
@@ -1003,7 +1001,6 @@
             slideInterval = setInterval(goToNextSlide, seconds * 1000);
         }
 
-        // Khởi động hệ thống
         syncDriveData();
     </script>
 </body>
