@@ -171,4 +171,338 @@
             <div class="modal-title">CÀI ĐẶT VỊ TRÍ</div>
             <input type="text" id="loc-name" class="loc-input" placeholder="Tên địa phương (VD: Tân Lập)">
             <input type="text" inputmode="decimal" id="loc-lat" class="loc-input" placeholder="Vĩ độ (Chấm hoặc phẩy đều được)">
-            <input type="text" inputmode="decimal" id="loc-lon" class="loc-input" placeholder="Kinh
+            <input type="text" inputmode="decimal" id="loc-lon" class="loc-input" placeholder="Kinh độ (VD: 108.0694)">
+            <div class="loc-btns">
+                <button class="loc-btn btn-save" ontouchstart="saveLocation(); event.preventDefault();" onclick="saveLocation()">LƯU</button>
+                <button class="loc-btn btn-default" ontouchstart="defaultLocation(); event.preventDefault();" onclick="defaultLocation()">MẶC ĐỊNH</button>
+            </div>
+            <button class="btn-close-modal" ontouchstart="closeLocationModal(); event.preventDefault();" onclick="closeLocationModal()">ĐÓNG (HỦY VÀ THOÁT)</button>
+        </div>
+
+        <div id="list-modal" class="modal-base">
+            <div id="list-title" class="modal-title">DANH SÁCH</div>
+            <div class="add-row">
+                <input type="number" id="ev-day" class="mini-input" min="1" max="31" placeholder="Ngày">
+                <input type="number" id="ev-month" class="mini-input" min="1" max="12" placeholder="Tháng">
+                <input type="text" id="ev-name" class="mini-input" placeholder="Họ tên">
+                <button class="mini-btn" onclick="addEventItem()">+ Thêm</button>
+            </div>
+            <div id="list-content"></div>
+            <div class="loc-btns">
+                <button class="loc-btn btn-default" onclick="resetEventsFromDrive()">Khôi phục Drive</button>
+                <button class="btn-close-modal" style="flex:1; margin-top:0;" ontouchstart="closeListModal(); event.preventDefault();" onclick="closeListModal()">ĐÓNG BẢNG</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        var SECRET_ENCODED = 'QUl6YVN5REwyRm1VQzkxMUtBTnFwN3VPbnZKcU5xVHltb1R2SkxF'; var API_KEY = atob(SECRET_ENCODED); var FOLDER_ID = '1QhGT1YELkvE0Xlvv_mMS1-TwNgr_W21s'; 
+        var images = ['https://images.unsplash.com/photo-1506744626753-14002fa88301?q=80&w=2048&auto=format&fit=crop']; 
+        var currentIndex = 0; var slideInterval; var toastTimeout; var locationModalTimeout; var listModalTimeout;
+        var audioCtx = null; var isGroup1Active = true; var audioUnlocked = false; var forceNightMode = null; 
+        
+        var globalAQI = "--", globalHum = "--", globalRain = "--", globalSunrise = "--", globalSunset = "--"; 
+        var globalUV = "--", globalAlt = "--", globalWind = "--";
+        var envDisplayIndex = 0; 
+        var windowDeathList = []; 
+        var currentListType = 'birth';
+        
+        var bX1 = 0, bY1 = 0; var bX2 = 0, bY2 = 0; var bX3 = 0, bY3 = 0;
+        var stepSeconds = [180, 300, 600, 900]; 
+        var currentIntervalIdx = 1; 
+        var wakeUpHour = localStorage.getItem('wakeUpHour') ? parseInt(localStorage.getItem('wakeUpHour')) : 6;
+        
+        var loadMorningMusicFlag = false; var clock8AMMusicFlag = false; var clock14PMMusicFlag = false; var clock18PMMusicFlag = false; var lastBirthdayCheckDate = null; 
+        var hourlyChimePlayed = false; 
+
+        var isSlideshowPaused = false;
+        var pauseStatusTimeout;
+        var chimeTestState = parseInt(localStorage.getItem('chimeTestState')) || 0;
+        
+        var clockStyles = [
+            { f: "'Montserrat', sans-serif", hc: "#F4B41A", mc: "#ffffff", fw: 700 }, { f: "'Montserrat', sans-serif", hc: "#ffffff", mc: "#F4B41A", fw: 700 },
+            { f: "'Tourney', cursive", hc: "#F4B41A", mc: "#ffffff", fw: 600 }, { f: "'Tourney', cursive", hc: "#ffffff", mc: "#F4B41A", fw: 600 },
+            { f: "'Playfair Display', serif", hc: "#F4B41A", mc: "#ffffff", fw: 700 }, { f: "'Playfair Display', serif", hc: "#ffffff", mc: "#F4B41A", fw: 700 },
+            { f: "'Oswald', sans-serif", hc: "#00E5FF", mc: "#ffffff", fw: 600 }, { f: "'Oswald', sans-serif", hc: "#F4B41A", mc: "#ffffff", fw: 600 },
+            { f: "'Righteous', cursive", hc: "#FF3366", mc: "#ffffff", fw: 400 }, { f: "'Righteous', cursive", hc: "#F4B41A", mc: "#ffffff", fw: 400 },
+            { f: "'Courier Prime', monospace", hc: "#B4E61D", mc: "#ffffff", fw: 700 }, { f: "'Courier Prime', monospace", hc: "#ffffff", mc: "#F4B41A", fw: 700 },
+            { f: "'Cinzel', serif", hc: "#F4B41A", mc: "#ffffff", fw: 700 }, { f: "'Cinzel', serif", hc: "#ffffff", mc: "#F4B41A", fw: 700 },
+            { f: "'Montserrat', sans-serif", hc: "#00E5FF", mc: "#FF3366", fw: 700 }, { f: "'Tourney', cursive", hc: "#B4E61D", mc: "#FF9100", fw: 600 },
+            { f: "'Playfair Display', serif", hc: "#E0E0E0", mc: "#E0E0E0", fw: 700 }, { f: "'Oswald', sans-serif", hc: "#FF9100", mc: "#ffffff", fw: 600 },
+            { f: "'Righteous', cursive", hc: "#00E5FF", mc: "#B4E61D", fw: 400 }, { f: "'Cinzel', serif", hc: "#E0E0E0", mc: "#F4B41A", fw: 700 },
+            { f: "'Montserrat', sans-serif", hc: "#FF9100", mc: "#F4B41A", fw: 700 }, { f: "'Courier Prime', monospace", hc: "#00E5FF", mc: "#00E5FF", fw: 700 },
+            { f: "'Tourney', cursive", hc: "#FF3366", mc: "#ffffff", fw: 600 }, { f: "'Playfair Display', serif", hc: "#ffffff", mc: "#ffffff", fw: 700 },
+            { f: "'Oswald', sans-serif", hc: "#B4E61D", mc: "#ffffff", fw: 600 }, { f: "'Righteous', cursive", hc: "#ffffff", mc: "#FF3366", fw: 400 },
+            { f: "'Cinzel', serif", hc: "#FF9100", mc: "#ffffff", fw: 700 }, { f: "'Montserrat', sans-serif", hc: "#E0E0E0", mc: "#FF3366", fw: 700 },
+            { f: "'Tourney', cursive", hc: "#00E5FF", mc: "#B4E61D", fw: 600 }, { f: "'Playfair Display', serif", hc: "#FF3366", mc: "#F4B41A", fw: 700 }
+        ];
+        var currentStyleIdx = parseInt(localStorage.getItem('clockStyle'));
+        if(isNaN(currentStyleIdx) || currentStyleIdx < 0 || currentStyleIdx >= clockStyles.length) currentStyleIdx = 0;
+
+        var defaultLatitude = 12.6792; var defaultLongitude = 108.0694; var defaultLocalName = "Tân Lập";
+        var clientLatitude = localStorage.getItem('myLat') ? parseFloat(localStorage.getItem('myLat')) : defaultLatitude;
+        var clientLongitude = localStorage.getItem('myLon') ? parseFloat(localStorage.getItem('myLon')) : defaultLongitude;
+        var clientLocalName = localStorage.getItem('myName') ? localStorage.getItem('myName') : defaultLocalName;
+
+        var birthdays = []; var anniversaries = []; var festivalsData = []; var specialtiesData = []; var quotePool = [];
+        var driveBirthdays = []; var driveAnniversaries = []; var lastDriveSignature = "";
+
+        var phases = [
+            [2025, 11, 20, 11, "Ất Tỵ"], [2026, 0, 19, 12, "Ất Tỵ"], [2026, 1, 17, 1, "Bính Ngọ"], [2026, 2, 19, 2, "Bính Ngọ"], [2026, 3, 17, 3, "Bính Ngọ"], [2026, 4, 16, 4, "Bính Ngọ"], [2026, 5, 15, 5, "Bính Ngọ"], [2026, 6, 14, 6, "Bính Ngọ"], [2026, 7, 13, 7, "Bính Ngọ"], [2026, 8, 11, 8, "Bính Ngọ"], [2026, 9, 11, 9, "Bính Ngọ"], [2026, 10, 10, 10, "Bính Ngọ"], [2026, 11, 9, 11, "Bính Ngọ"],
+            [2027, 0, 8, 12, "Bính Ngọ"], [2027, 1, 6, 1, "Đinh Mùi"], [2027, 2, 8, 2, "Đinh Mùi"], [2027, 3, 7, 3, "Đinh Mùi"], [2027, 4, 6, 4, "Đinh Mùi"], [2027, 5, 5, 5, "Đinh Mùi"], [2027, 6, 4, 6, "Đinh Mùi"], [2027, 7, 2, 7, "Đinh Mùi"], [2027, 7, 31, 7, "Đinh Mùi"], [2027, 8, 29, 8, "Đinh Mùi"], [2027, 9, 29, 9, "Đinh Mùi"], [2027, 10, 28, 10, "Đinh Mùi"], [2027, 11, 27, 11, "Đinh Mùi"],
+            [2028, 0, 26, 12, "Đinh Mùi"], [2028, 1, 26, 1, "Mậu Thân"], [2028, 2, 25, 2, "Mậu Thân"], [2028, 3, 26, 3, "Mậu Thân"], [2028, 4, 25, 4, "Mậu Thân"], [2028, 5, 24, 5, "Mậu Thân"], [2028, 6, 23, 5, "Mậu Thân"], [2028, 7, 22, 6, "Mậu Thân"], [2028, 8, 20, 7, "Mậu Thân"], [2028, 9, 19, 8, "Mậu Thân"], [2028, 10, 18, 9, "Mậu Thân"], [2028, 11, 17, 10, "Mậu Thân"],
+            [2029, 0, 16, 11, "Mậu Thân"], [2029, 1, 15, 12, "Mậu Thân"], [2029, 2, 13, 1, "Kỷ Dậu"], [2029, 3, 15, 2, "Kỷ Dậu"], [2029, 4, 13, 3, "Kỷ Dậu"], [2029, 5, 13, 4, "Kỷ Dậu"], [2029, 6, 11, 5, "Kỷ Dậu"], [2029, 7, 11, 6, "Kỷ Dậu"], [2029, 8, 10, 7, "Kỷ Dậu"], [2029, 9, 8, 8, "Kỷ Dậu"], [2029, 10, 8, 9, "Kỷ Dậu"], [2029, 11, 7, 10, "Kỷ Dậu"],
+            [2030, 0, 6, 11, "Kỷ Dậu"], [2030, 1, 5, 12, "Kỷ Dậu"], [2030, 2, 3, 1, "Canh Tuất"], [2030, 3, 5, 2, "Canh Tuất"], [2030, 4, 3, 3, "Canh Tuất"], [2030, 5, 2, 4, "Canh Tuất"], [2030, 6, 1, 5, "Canh Tuất"], [2030, 6, 30, 6, "Canh Tuất"], [2030, 7, 30, 7, "Canh Tuất"], [2030, 8, 29, 8, "Canh Tuất"], [2030, 9, 27, 9, "Canh Tuất"], [2030, 10, 27, 10, "Canh Tuất"], [2030, 11, 26, 11, "Canh Tuất"]
+        ];
+
+        function loadJsonStorage(key, fallback) { try { var raw = localStorage.getItem(key); return raw ? JSON.parse(raw) : fallback; } catch(e) { return fallback; } }
+        function saveJsonStorage(key, val) { try { localStorage.setItem(key, JSON.stringify(val)); } catch(e) {} }
+
+        function applyMergedEvents() {
+            var overrideB = loadJsonStorage('customBirthdays', null);
+            var overrideA = loadJsonStorage('customAnniversaries', null);
+            birthdays = Array.isArray(overrideB) ? overrideB.slice() : driveBirthdays.slice();
+            anniversaries = Array.isArray(overrideA) ? overrideA.slice() : driveAnniversaries.slice();
+        }
+
+        function getLunarDateInfo(dateObj) {
+            var checkTime = new Date(dateObj.getFullYear(), dateObj.getMonth(), dateObj.getDate(), 0, 0, 0);
+            var activeIdx = 0;
+            for (var i = 0; i < phases.length; i++) {
+                var d = new Date(phases[i][0], phases[i][1], phases[i][2], 0, 0, 0);
+                if (checkTime >= d) activeIdx = i; else break;
+            }
+            var activePhase = phases[activeIdx]; var prevPhase = activeIdx > 0 ? phases[activeIdx - 1] : null;
+            var startDate = new Date(activePhase[0], activePhase[1], activePhase[2], 0, 0, 0);
+            var day = Math.floor((checkTime - startDate) / (1000 * 60 * 60 * 24)) + 1;
+            var month = activePhase[3]; var canChi = activePhase[4];
+            var isLeap = !!(prevPhase && prevPhase[3] === month && prevPhase[4] === canChi);
+            return { day: day, month: month, isLeap: isLeap, canChi: canChi };
+        }
+
+        function createDriveXhr(url, onSuccess, onFail) {
+            var xhr = new XMLHttpRequest(); xhr.timeout = 10000; xhr.open('GET', url, true);
+            if (xhr.overrideMimeType) xhr.overrideMimeType('text/plain; charset=utf-8');
+            xhr.ontimeout = function() { if (onFail) onFail('timeout'); };
+            xhr.onerror = function() { if (onFail) onFail('error'); };
+            xhr.onreadystatechange = function() { if (xhr.readyState === 4) { if (xhr.status === 200) onSuccess(xhr.responseText); else if (onFail) onFail('status_' + xhr.status); } };
+            xhr.send(); return xhr;
+        }
+
+        function getEnvColor(type, val) {
+            var strVal = String(val); if (strVal === "--" || strVal.indexOf('--') !== -1) return "#ffffff";
+            var v = parseFloat(strVal);
+            if (type === 'aqi') return v <= 50 ? "#ffffff" : v <= 100 ? "#F4B41A" : v <= 150 ? "#FF9500" : "#FF3366";
+            if (type === 'uv') return v <= 2 ? "#ffffff" : v <= 5 ? "#F4B41A" : v <= 7 ? "#FF9500" : "#FF3366";
+            if (type === 'rain') return v < 51 ? "#ffffff" : v <= 75 ? "#F4B41A" : "#FF3366";
+            return "#ffffff";
+        }
+
+        function syncEnvWidth() {
+            setTimeout(function() {
+                var tempVal = document.getElementById('weather-val'); var envItem = document.querySelector('.env-rotating-item');
+                if (tempVal && envItem) {
+                    var targetW = tempVal.getBoundingClientRect().width;
+                    if (targetW > 0) {
+                        envItem.style.width = targetW + 'px'; envItem.style.display = 'flex'; envItem.style.justifyContent = 'center'; envItem.style.alignItems = 'center';
+                        var fontSize = 1.1; envItem.style.fontSize = fontSize + 'rem';
+                        while (envItem.scrollWidth > envItem.clientWidth && fontSize > 0.4) { fontSize -= 0.05; envItem.style.fontSize = fontSize + 'rem'; }
+                    }
+                }
+            }, 50); 
+        }
+
+        function rotateWeatherDisplay() {
+            var envPool = [
+                'AQI <span style="color:' + getEnvColor('aqi', globalAQI) + '; font-weight:700;">' + globalAQI + '</span>',
+                '☀️ <span style="color:' + getEnvColor('uv', globalUV) + '; font-weight:700;">' + globalUV + '</span>',
+                '🌧️ <span style="color:' + getEnvColor('rain', parseFloat(globalRain)) + '; font-weight:700;">' + globalRain + '</span>',
+                '💧 ' + globalHum, '🌅 ' + globalSunrise + '-' + globalSunset
+            ];
+            var container = document.getElementById('right-env-container');
+            if(container) { container.innerHTML = '<div class="env-rotating-item">' + envPool[envDisplayIndex++ % envPool.length] + '</div>'; syncEnvWidth(); }
+        }
+        setInterval(rotateWeatherDisplay, 120000); 
+
+        function fetchConfigFromDrive() {
+            var query = encodeURIComponent("'" + FOLDER_ID + "' in parents and name = 'cauhinh.txt' and trashed = false");
+            createDriveXhr('https://www.googleapis.com/drive/v3/files?q=' + query + '&key=' + API_KEY + '&fields=files(id)', function(responseText) {
+                try { var data = JSON.parse(responseText); if (data.files && data.files.length > 0) downloadConfigFile(data.files[0].id); } catch (e) {}
+            }, function() {});
+        }
+
+        function downloadConfigFile(fileId) {
+            createDriveXhr('https://www.googleapis.com/drive/v3/files/' + fileId + '?alt=media&key=' + API_KEY, function(text) { parseConfigText(text); }, function() {});
+        }
+
+        function parseConfigText(text) {
+            var lines = text.split('\n'); var section = "";
+            var tempB = [], tempA = [], tempF = [], tempS = [], tempQ = [];
+            for (var i = 0; i < lines.length; i++) {
+                var line = lines[i].replace('\r', '').trim();
+                if (!line || line.indexOf('#') === 0) continue;
+                if (line.indexOf('[') === 0) { section = line.toUpperCase(); continue; }
+                if (section === "[THONG TIN QUAN TRONG]") {
+                    var parts = line.split('=');
+                    if(parts.length === 2) {
+                        var k = parts[0].trim().toUpperCase(); var v = parts[1].trim();
+                        if(k === "VI_DO") { if(!localStorage.getItem('myLat')) clientLatitude = parseFloat(v.replace(',', '.')); defaultLatitude = parseFloat(v.replace(',', '.')); }
+                        if(k === "KINH_DO") { if(!localStorage.getItem('myLon')) clientLongitude = parseFloat(v.replace(',', '.')); defaultLongitude = parseFloat(v.replace(',', '.')); }
+                        if(k === "TEN_DIA_PHUONG") { if(!localStorage.getItem('myName')) clientLocalName = v; defaultLocalName = v; }
+                    }
+                } else if (section === "[DANH SACH SINH NHAT]") {
+                    var mB = line.match(/^(\d{1,2})\s*[\/]\s*(\d{1,2})\s+(.+)$/); if (mB) tempB.push({d: parseInt(mB[1],10), m: parseInt(mB[2],10), name: mB[3].trim()});
+                } else if (section === "[DANH SACH NGAY GIO]") {
+                    var mA = line.match(/^(\d{1,2})\s*[\/]\s*(\d{1,2})\s+(.+)$/); if (mA) tempA.push({d: parseInt(mA[1],10), m: parseInt(mA[2],10), name: mA[3].trim()});
+                } else if (section === "[LE HOI VIET NAM]" || section === "[NGAY LE TON GIAO]" || section === "[LE HOI VA NGAY LE TON GIAO]") {
+                    var mF = line.match(/^(s|l)\s*[\/]\s*(\d{1,2})\s*[\/]\s*(\d{1,2})\s+(.+)$/i); if (mF) tempF.push({type: mF[1].toLowerCase(), m: parseInt(mF[2],10), d: parseInt(mF[3],10), text: mF[4].trim()});
+                } else if (section === "[DAC SAN THEO MUA]") {
+                    var mS = line.match(/^(\d{1,2})\s+(.+)$/); if (mS) tempS.push({m: parseInt(mS[1],10), text: mS[2].trim()});
+                } else if (section === "[KHO DANH NGON CUOC LIFE]" || section === "[KHO DANH NGON CUOC SONG]") { tempQ.push(line); }
+            }
+            if(tempB.length>0) driveBirthdays = tempB; if(tempA.length>0) driveAnniversaries = tempA;
+            applyMergedEvents();
+            if(tempF.length>0) festivalsData = tempF; if(tempS.length>0) specialtiesData = tempS; if(tempQ.length>0) quotePool = tempQ;
+            updateWeatherAndAQI(); updateClock(); updateDynamicContentBySlide(); checkForBirthdayMusic('load');
+        }
+
+        function showToast(msg) { var t = document.getElementById('toast-msg'); t.innerText = msg; t.classList.add('show'); if(toastTimeout) clearTimeout(toastTimeout); toastTimeout = setTimeout(function(){ t.classList.remove('show'); }, 3000); }
+        function applyClockStyle() { var s = clockStyles[currentStyleIdx]; var h = document.getElementById('hr-node'); var m = document.getElementById('min-node'); h.style.fontFamily = m.style.fontFamily = s.f; h.style.color = s.hc; m.style.color = s.mc; h.style.fontWeight = m.style.fontWeight = s.fw; localStorage.setItem('clockStyle', currentStyleIdx); }
+        function playNote(f, t, d, tp) { if (!audioCtx) return; var o = audioCtx.createOscillator(); var g = audioCtx.createGain(); o.type = tp || 'sine'; o.frequency.setValueAtTime(f, t); g.gain.setValueAtTime(0.2, t); g.gain.exponentialRampToValueAtTime(0.001, t + d); o.connect(g); g.connect(audioCtx.destination); o.start(t); o.stop(t + d); }
+        function playSolemnChime() { if (!audioCtx) try{audioCtx=new(window.AudioContext||window.webkitAudioContext)()}catch(e){} if(audioCtx&&audioCtx.state==='suspended')audioCtx.resume(); var t=audioCtx.currentTime; playNote(220,t,3.5,'sine'); playNote(440,t+0.2,3,'sine'); playNote(554.37,t+0.5,3,'sine'); playNote(659.25,t+0.8,3,'sine'); playNote(880,t+1.2,4,'sine'); }
+        function playHappyBirthday() { if (!audioCtx) try{audioCtx=new(window.AudioContext||window.webkitAudioContext)()}catch(e){} if(audioCtx&&audioCtx.state==='suspended')audioCtx.resume(); var t=audioCtx.currentTime; var tp=0.45; function p(f,d){playNote(f,t,d*tp,'triangle');t+=d*tp;} p(261.63,0.75);p(261.63,0.25);p(293.66,1);p(261.63,1);p(349.23,1);p(329.63,2);p(261.63,0.75);p(261.63,0.25);p(293.66,1);p(261.63,1);p(392,1);p(349.23,2);p(261.63,0.75);p(261.63,0.25);p(523.25,1);p(440,1);p(349.23,1);p(329.63,1);p(293.66,2);p(466.16,0.75);p(466.16,0.25);p(440,1);p(349.23,1);p(392,1);p(349.23,2); }
+        function playSadChime() { if (!audioCtx) try{audioCtx=new(window.AudioContext||window.webkitAudioContext)()}catch(e){} if(audioCtx&&audioCtx.state==='suspended')audioCtx.resume(); var t=audioCtx.currentTime; playNote(146.83,t,4,'sine'); playNote(164.81,t+1,3,'sine'); playNote(174.61,t+2,3,'sine'); playNote(220,t+3,5,'sine'); }
+
+        function openLocationModal() { document.getElementById('loc-name').value=clientLocalName; document.getElementById('loc-lat').value=clientLatitude; document.getElementById('loc-lon').value=clientLongitude; document.getElementById('location-modal').classList.add('show-modal'); if(locationModalTimeout)clearTimeout(locationModalTimeout); locationModalTimeout=setTimeout(closeLocationModal,120000); }
+        function closeLocationModal() { document.getElementById('location-modal').classList.remove('show-modal'); }
+        function saveLocation() { var n=document.getElementById('loc-name').value.trim(); var lat=parseFloat(document.getElementById('loc-lat').value.replace(',','.')); var lon=parseFloat(document.getElementById('loc-lon').value.replace(',','.')); if(n&&!isNaN(lat)&&!isNaN(lon)){closeLocationModal();clientLocalName=n;clientLatitude=lat;clientLongitude=lon;localStorage.setItem('myName',n);localStorage.setItem('myLat',lat);localStorage.setItem('myLon',lon);showToast("📍 Đã lưu vị trí: "+n);globalAQI="--";updateWeatherAndAQI();updateDynamicContentBySlide();}else{alert("Vui lòng nhập tọa độ bằng số!");} }
+        function defaultLocation() { closeLocationModal(); localStorage.removeItem('myName'); localStorage.removeItem('myLat'); localStorage.removeItem('myLon'); clientLocalName=defaultLocalName; clientLatitude=defaultLatitude; clientLongitude=defaultLongitude; showToast("📍 Đã khôi phục vị trí mặc định"); globalAQI="--"; updateWeatherAndAQI(); updateDynamicContentBySlide(); }
+
+        function renderEventListModal() {
+            var arr = currentListType === 'birth' ? birthdays : anniversaries;
+            document.getElementById('list-title').innerText = currentListType === 'birth' ? "DANH SÁCH SINH NHẬT" : "DANH SÁCH NGÀY GIỖ";
+            var sorted = arr.slice().sort(function(a,b){ return a.m-b.m || a.d-b.d; });
+            document.getElementById('list-content').innerHTML = sorted.length ? sorted.map(function(item){
+                var idx = arr.indexOf(item);
+                return '<div class="list-item"><span>' + item.d + '/' + item.m + (currentListType==='birth'?'':' ÂL') + ' - ' + item.name + '</span><button class="btn-del-item" onclick="deleteEventItem(' + idx + ')">Xóa</button></div>';
+            }).join('') : '<div class="list-item">Chưa có dữ liệu.</div>';
+        }
+        function showAllLists(type) { currentListType = type; renderEventListModal(); document.getElementById('list-modal').classList.add('show-modal'); if(listModalTimeout)clearTimeout(listModalTimeout); listModalTimeout=setTimeout(closeListModal,120000); }
+        function closeListModal() { document.getElementById('list-modal').classList.remove('show-modal'); }
+        function addEventItem() { var d=parseInt(document.getElementById('ev-day').value,10); var m=parseInt(document.getElementById('ev-month').value,10); var name=document.getElementById('ev-name').value.trim(); if(isNaN(d)||d<1||d>31||isNaN(m)||m<1||m>12||!name){showToast("⚠️ Nhập đủ Ngày, Tháng, Tên!");return;} var target=currentListType==='birth'?birthdays:anniversaries; target.push({d:d,m:m,name:name}); saveJsonStorage(currentListType==='birth'?'customBirthdays':'customAnniversaries',target); document.getElementById('ev-day').value=document.getElementById('ev-month').value=document.getElementById('ev-name').value=''; renderEventListModal(); updateClock(); updateDynamicContentBySlide(); showToast("✅ Đã lưu!"); }
+        function deleteEventItem(idx) { var target=currentListType==='birth'?birthdays:anniversaries; if(idx<0||idx>=target.length)return; target.splice(idx,1); saveJsonStorage(currentListType==='birth'?'customBirthdays':'customAnniversaries',target); renderEventListModal(); updateClock(); updateDynamicContentBySlide(); showToast("🗑 Đã xóa!"); }
+        function resetEventsFromDrive() { localStorage.removeItem('customBirthdays'); localStorage.removeItem('customAnniversaries'); applyMergedEvents(); renderEventListModal(); updateClock(); updateDynamicContentBySlide(); showToast("☁️ Đã khôi phục từ Drive!"); }
+
+        function handleAction(e, action) {
+            e.preventDefault(); e.stopPropagation();
+            if (!audioUnlocked) try{audioCtx=new(window.AudioContext||window.webkitAudioContext)();var o=audioCtx.createOscillator();o.connect(audioCtx.destination);o.start(0);o.stop(0.001);audioUnlocked=true;}catch(err){}
+            if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+            if (action === 'night') toggleNightMode();
+            else if (action === 'style') { currentStyleIdx=(currentStyleIdx+1)%clockStyles.length; applyClockStyle(); showToast("✨ Phong cách: "+(currentStyleIdx+1)+"/30"); }
+            else if (action === 'wakeup') { wakeUpHour=wakeUpHour>=8?5:wakeUpHour+1; localStorage.setItem('wakeUpHour',wakeUpHour); showToast("🌅 Cài chuyển Sáng: "+wakeUpHour+":00"); updateClock(); }
+            else if (action === 'interval') { currentIntervalIdx=(currentIntervalIdx+1)%stepSeconds.length; changeIntervalMode(currentIntervalIdx+1); showToast("⏳ Đổi thời gian ảnh: "+(stepSeconds[currentIntervalIdx]/60)+" Phút"); }
+            else if (action === 'next') { if(isSlideshowPaused){isSlideshowPaused=false;changeIntervalMode(currentIntervalIdx+1);} forceNextSlide(); }
+            else if (action === 'chime') { chimeTestState=(chimeTestState+1)%4; localStorage.setItem('chimeTestState',chimeTestState); if(chimeTestState===0){showToast("🔔 Đã BẬT Chuông báo hằng giờ");playSolemnChime();} else if(chimeTestState===1)showToast("🔕 Đã TẮT Chuông báo hằng giờ"); else if(chimeTestState===2){showToast("🎂 Thử nhạc: Sinh Nhật");playHappyBirthday();} else{showToast("🕯️ Thử nhạc: Đám Giỗ");playSadChime();} }
+            else if (action === 'open_location') openLocationModal();
+            else if (action === 'show_birth') showAllLists('birth');
+            else if (action === 'show_death') showAllLists('death');
+            else if (action === 'toggle_pause') { var b=document.getElementById('pause-status-btn'); if(isSlideshowPaused){isSlideshowPaused=false;changeIntervalMode(currentIntervalIdx+1);b.innerText="▶ TIẾP TỤC";}else{isSlideshowPaused=true;if(slideInterval)clearInterval(slideInterval);b.innerText="⏸ TẠM DỪNG";} b.classList.add('show-status'); if(pauseStatusTimeout)clearTimeout(pauseStatusTimeout); pauseStatusTimeout=setTimeout(function(){b.classList.remove('show-status');},5000); }
+        }
+
+        function forceNextSlide() { goToNextSlide(); changeIntervalMode(currentIntervalIdx+1); showToast("Đang đổi ảnh..."); }
+        function toggleNightMode() { var b=document.body; if(b.classList.contains('night-active')){forceNightMode=false;b.classList.remove('night-active');showToast("☀️ Chào ngày mới!");document.getElementById('brightness-overlay').style.background='rgba(0,0,0,0)';}else{forceNightMode=true;b.classList.add('night-active');showToast("🌙 Chúc ngủ ngon!");document.getElementById('brightness-overlay').style.background='rgba(0,0,0,0.5)';} applyDynamicPositions(); }
+        function triggerBorderBurnInProtection() { if(document.body.classList.contains('night-active'))return; var a=document.querySelector('.slide-group.active .background-blur'); var o=document.getElementById('outer-blur-bg'); var w=document.getElementById('white-border-bg'); if(a&&a.src){o.src=a.src;w.style.opacity='0';setTimeout(function(){w.style.opacity='1';},1500);} }
+        setInterval(triggerBorderBurnInProtection, 600000);
+        function runAntiBurnIn() { bX1=Math.floor(Math.random()*30)-15;bY1=Math.floor(Math.random()*30)-15;bX2=Math.floor(Math.random()*30)-15;bY2=Math.floor(Math.random()*30)-15;bX3=Math.floor(Math.random()*30)-15;bY3=Math.floor(Math.random()*30)-15;applyDynamicPositions(); }
+        setInterval(runAntiBurnIn, 60000);
+
+        function applyDynamicPositions() {
+            var isNight=document.body.classList.contains('night-active'); var c=document.getElementById('night-clock-box'); var i=document.getElementById('info-container'); var r=document.getElementById('top-right-wrapper'); var l=document.getElementById('bottom-left-events'); var q=document.getElementById('bottom-right-text');
+            if(isNight){c.style.transform="translate(calc(-50% + "+bX1+"px), calc(-50% + "+bY1+"px))";}else{c.style.transform="none";if(i)i.style.transform="translate("+bX1+"px,"+bY1+"px)";if(r)r.style.transform="translate("+bX2+"px,"+bY2+"px)";if(l)l.style.transform="translate("+bX3+"px,"+bY3+"px)";if(q)q.style.transform="translate("+bX3+"px,"+bY3+"px)";}
+        }
+
+        function renderEvents(sMonth, lMonth, sDay, lDay) {
+            var currentBirths = birthdays.filter(function(b){return b.m===sMonth;}).sort(function(a,b){return a.d-b.d;});
+            var leftHtml = currentBirths.length ? '<div class="event-header tap-target" ontouchstart="handleAction(event, \'chime\')" onclick="handleAction(event, \'chime\')">SINH NHẬT</div>' + currentBirths.map(function(b){ var diff=b.d-sDay; var cls="event-item"; var txt=b.d+"/"+b.m+" "+b.name; if(diff<0)cls+=" event-passed"; else if(diff===0){cls+=" event-today-birth";txt+=" (Hôm nay!)";} else if(diff<=3){cls+=" event-urgent";txt+=" (Còn "+diff+" ngày)";} return '<div class="'+cls+'">'+txt+'</div>'; }).join('') : '';
+            var el = document.getElementById('bottom-left-events'); if(el && el.innerHTML !== leftHtml) el.innerHTML = leftHtml;
+            windowDeathList = anniversaries.filter(function(a){return a.m===lMonth;}).sort(function(a,b){return a.d-b.d;}).map(function(a){ var diff=a.d-lDay; var txt="Giỗ "+a.name.split(" (")[0]+" ("+a.d+"/"+a.m+" ÂL)"; if(diff<0)return '<span class="death-event-passed">'+txt+'</span>'; if(diff===0)txt="Hôm nay "+txt; else if(diff<=3)txt="Còn "+diff+" ngày đến "+txt; return '<span class="death-highlight">'+txt+'</span>'; });
+        }
+
+        function checkForBirthdayMusic() {
+            if(!birthdays.length)return; var now=new Date(); var h=now.getHours(); var m=now.getMinutes(); var p=birthdays.find(function(b){return b.m===(now.getMonth()+1)&&b.d===now.getDate();});
+            if(p){ if(!loadMorningMusicFlag&&h>=wakeUpHour&&h<8){showToast("🎂 Chúc mừng Sinh Nhật "+p.name+"!");playHappyBirthday();loadMorningMusicFlag=true;} if(!clock8AMMusicFlag&&h===8&&m===0){showToast("🎂 Chúc mừng Sinh Nhật "+p.name+"!");playHappyBirthday();clock8AMMusicFlag=true;} if(!clock14PMMusicFlag&&h===14&&m===0){showToast("🎂 Chúc mừng Sinh Nhật "+p.name+"!");playHappyBirthday();clock14PMMusicFlag=true;} if(!clock18PMMusicFlag&&h===18&&m===0){showToast("🎂 Chúc mừng Sinh Nhật "+p.name+"!");playHappyBirthday();clock18PMMusicFlag=true;} if(lastBirthdayCheckDate&&lastBirthdayCheckDate!==now.getDate())loadMorningMusicFlag=clock8AMMusicFlag=clock14PMMusicFlag=clock18PMMusicFlag=false; lastBirthdayCheckDate=now.getDate(); }
+            else loadMorningMusicFlag=clock8AMMusicFlag=clock14PMMusicFlag=clock18PMMusicFlag=false;
+        }
+
+        function updateClock() {
+            var now=new Date(); var h=now.getHours(); var m=now.getMinutes(); var s=now.getSeconds();
+            if(h===wakeUpHour&&m===0&&s===0){forceNightMode=null;syncDriveData();}
+            var hs=h<10?'0'+h:h; var ms=m<10?'0'+m:m;
+            document.getElementById('hr-node').innerText=hs; document.getElementById('min-node').innerText=ms;
+            var nHr=document.getElementById('night-hr-node'); nHr.innerText=(window.innerWidth>window.innerHeight)?(hs+":"):hs; document.getElementById('night-min-node').innerText=ms;
+            var isNight=document.body.classList.contains('night-active');
+            if(forceNightMode===null){ var shouldNight=(h>=21||h<wakeUpHour); if(shouldNight&&!isNight){document.body.classList.add('night-active');document.getElementById('brightness-overlay').style.background='rgba(0,0,0,0.5)';}else if(!shouldNight&&isNight){document.body.classList.remove('night-active');document.getElementById('brightness-overlay').style.background='rgba(0,0,0,0)';} }
+            var l=getLunarDateInfo(now); var days=['CN','Th 2','Th 3','Th 4','Th 5','Th 6','Th 7'];
+            document.getElementById('date-solar-top').innerHTML='<span class="highlight-yellow">'+days[now.getDay()]+'</span> '+now.getDate()+'/'+(now.getMonth()+1);
+            document.getElementById('date-lunar-top').innerHTML='<span class="highlight-yellow">AL</span> '+l.day+'/'+l.month+(l.isLeap?' (N)':'');
+            renderEvents(now.getMonth()+1,l.month,now.getDate(),l.day); applyDynamicPositions(); checkForBirthdayMusic();
+            var isB=birthdays.some(function(b){return b.m===(now.getMonth()+1)&&b.d===now.getDate();});
+            if(m===0&&s===0&&!hourlyChimePlayed){hourlyChimePlayed=true;if(chimeTestState===0&&!document.body.classList.contains('night-active')&&!(isB&&(h===8||h===14||h===18||h===wakeUpHour)))playSolemnChime();}else if(m!==0)hourlyChimePlayed=false;
+        }
+        setInterval(updateClock, 1000);
+
+        function generateSimulatedWeather() { var hr=new Date().getHours(); document.getElementById('weather-val').innerText=(hr>=11&&hr<=15)?32:(hr>=5&&hr<=8)?22:24; globalHum="75%"; globalRain=(hr>12&&hr<18)?"40%":"10%"; globalWind="8 km/h"; globalUV=(hr>=10&&hr<=14)?"6.8":"0.5"; globalAlt="473m"; if(globalSunrise==="--")globalSunrise="05:24"; if(globalSunset==="--")globalSunset="18:13"; if(globalAQI==="--")globalAQI=38; rotateWeatherDisplay(); }
+        function updateWeatherAndAQI() {
+            var lat=parseFloat(clientLatitude)||12.6792; var lon=parseFloat(clientLongitude)||108.0694; var cb=Date.now();
+            if(document.getElementById('weather-val').innerText==="--")generateSimulatedWeather();
+            var xW=new XMLHttpRequest(); xW.timeout=8000; xW.open('GET','https://api.open-meteo.com/v1/forecast?latitude='+lat.toFixed(4)+'&longitude='+lon.toFixed(4)+'&hourly=temperature_2m,relative_humidity_2m,precipitation_probability,uv_index&daily=sunrise,sunset&timezone=Asia%2FHo_Chi_Minh&forecast_days=1&_cb='+cb,true);
+            xW.onerror=xW.ontimeout=generateSimulatedWeather;
+            xW.onreadystatechange=function(){if(xW.readyState===4&&xW.status===200){try{var d=JSON.parse(xW.responseText);var hr=new Date().getHours();if(d.hourly){document.getElementById('weather-val').innerText=Math.round(d.hourly.temperature_2m[hr]);globalHum=d.hourly.relative_humidity_2m[hr]+'%';globalRain=(d.hourly.precipitation_probability[hr]!=null?d.hourly.precipitation_probability[hr]:0)+'%';globalUV=d.hourly.uv_index[hr]!=null?d.hourly.uv_index[hr].toFixed(1):"0.5";}if(d.daily&&d.daily.sunrise){globalSunrise=d.daily.sunrise[0].substring(11,16);globalSunset=d.daily.sunset[0].substring(11,16);}rotateWeatherDisplay();}catch(e){generateSimulatedWeather();}}}; xW.send();
+            var xA=new XMLHttpRequest(); xA.timeout=8000; xA.open('GET','https://air-quality-api.open-meteo.com/v1/air-quality?latitude='+lat.toFixed(4)+'&longitude='+lon.toFixed(4)+'&hourly=us_aqi,pm2_5&timezone=Asia%2FHo_Chi_Minh&forecast_days=1&_cb='+cb,true);
+            xA.onreadystatechange=function(){if(xA.readyState===4&&xA.status===200){try{var d=JSON.parse(xA.responseText);var hr=new Date().getHours();if(d.hourly&&d.hourly.us_aqi&&d.hourly.us_aqi[hr]!=null)globalAQI=Math.round(d.hourly.us_aqi[hr]);rotateWeatherDisplay();}catch(e){}}}; xA.send();
+        }
+        setInterval(updateWeatherAndAQI, 3600000);
+
+        function updateDynamicContentBySlide() {
+            var now=new Date(); var m=now.getMonth()+1; var d=now.getDate(); var l=getLunarDateInfo(now); rotateWeatherDisplay();
+            var specs=specialtiesData.filter(function(s){return s.m===m||s.m===0;}).map(function(s){return s.text;});
+            var q=(Math.random()<0.5&&specs.length)?"Mùa này "+specs[Math.floor(Math.random()*specs.length)]:quotePool.length?quotePool[Math.floor(Math.random()*quotePool.length)]:"Nhà là nơi bão dừng sau cánh cửa, nơi bình yên ấm áp nhất để trở về.";
+            var nextF=""; var minD=365;
+            festivalsData.forEach(function(f){if(f.type==='s'&&f.m===m&&f.d>=d&&(f.d-d)<minD){minD=f.d-d;nextF=(minD===0?"Hôm nay: ":"Còn "+minD+" ngày đến ")+f.text+" ("+f.d+"/"+f.m+")";}if(f.type==='l'&&f.m===l.month&&f.d>=l.day&&(f.d-l.day)<minD){minD=f.d-l.day;nextF=(minD===0?"Hôm nay: ":"Còn "+minD+" ngày đến ")+f.text+" ("+f.d+"/"+f.m+" ÂL)";}});
+            var el=document.getElementById('quote-row'); el.innerHTML=q;
+            setTimeout(function(){var ex=[];if(nextF)ex.push('<span class="countdown-highlight">'+nextF+'</span>');if(windowDeathList.length)ex=ex.concat(windowDeathList);if(ex.length)el.innerHTML=q+' <span style="color:#ffffff;font-weight:400;">|</span> '+ex.join(' <span style="color:#ffffff;font-weight:400;">|</span> ');},50);
+        }
+
+        function syncDriveData() {
+            fetchConfigFromDrive();
+            var imgQuery = encodeURIComponent("'" + FOLDER_ID + "' in parents and mimeType contains 'image/' and trashed = false");
+            createDriveXhr('https://www.googleapis.com/drive/v3/files?q=' + imgQuery + '&pageSize=1000&key=' + API_KEY + '&fields=files(id,createdTime)', function(responseText) {
+                try {
+                    var data = JSON.parse(responseText);
+                    if (data.files && data.files.length > 0) {
+                        var sig = data.files.map(function(f){return f.id;}).sort().join(',');
+                        var twoDaysAgo = Date.now() - 48 * 60 * 60 * 1000;
+                        var allImgs = [], recentImgs = [];
+                        data.files.forEach(function(f){ var u='https://drive.google.com/thumbnail?id='+f.id+'&sz=w2048'; allImgs.push(u); if(new Date(f.createdTime).getTime()>=twoDaysAgo)recentImgs.push(u); });
+                        function shuffle(a){var c=a.slice();for(var k=c.length-1;k>0;k--){var j=Math.floor(Math.random()*(k+1));var t=c[k];c[k]=c[j];c[j]=t;}return c;}
+                        images = recentImgs.length ? shuffle(recentImgs).concat(shuffle(allImgs)) : shuffle(allImgs);
+                        if (sig !== lastDriveSignature) { lastDriveSignature = sig; currentIndex = 0; initSlideshow(); }
+                    } else fallbackInit("Thư mục trống! Vui lòng tải ảnh lên Drive.");
+                } catch (e) { fallbackInit("Lỗi đọc dữ liệu đám mây. Đang dùng ảnh dự phòng..."); }
+            }, function() { fallbackInit("Mạng chập chờn hoặc quá thời gian Drive. Đang dùng ảnh dự phòng..."); });
+        }
+        setInterval(syncDriveData, 300000);
+
+        function fallbackInit(msg) { document.getElementById('quote-row').innerText=msg; images=['https://images.unsplash.com/photo-1506744626753-14002fa88301?q=80&w=2048&auto=format&fit=crop']; initSlideshow(); }
+        function updateImageDisplayMechanism(img, grp) { var land=window.innerWidth>window.innerHeight; var iland=img.naturalWidth>img.naturalHeight; img.classList.remove('fit-cover','fit-contain'); grp.classList.add('show-blur'); img.classList.add((land?iland:!iland)?'fit-cover':'fit-contain'); document.getElementById('night-hr-node').innerText=land?(document.getElementById('hr-node').innerText+":"):document.getElementById('hr-node').innerText; }
+        window.addEventListener('resize', function(){var f=document.getElementById(isGroup1Active?'fg1':'fg2');var g=document.getElementById(isGroup1Active?'group1':'group2');if(f&&f.naturalWidth)updateImageDisplayMechanism(f,g);});
+        function loadAndDisplayImage(url, gid, bid, fid) { var cg=document.getElementById(isGroup1Active?'group1':'group2'); var ng=document.getElementById(gid); var nb=document.getElementById(bid); var nf=document.getElementById(fid); nf.onload=function(){updateImageDisplayMechanism(nf,ng);cg.classList.remove('active');ng.classList.add('active');isGroup1Active=!isGroup1Active;currentIndex=(currentIndex+1)%images.length;updateDynamicContentBySlide();}; nf.onerror=function(){if(url.indexOf('unsplash.com')===-1)fallbackInit("Mạng chập chờn. Đang lấy lại ảnh dự phòng...");}; nb.src=nf.src=url; }
+        function initSlideshow() { applyClockStyle(); updateClock(); updateWeatherAndAQI(); loadAndDisplayImage(images[0],isGroup1Active?'group1':'group2',isGroup1Active?'bg1':'bg2',isGroup1Active?'fg1':'fg2'); changeIntervalMode(currentIntervalIdx+1); }
+        function goToNextSlide() { if(isSlideshowPaused||images.length<=1)return; var ni=(currentIndex+1)%images.length; loadAndDisplayImage(images[ni],isGroup1Active?'group2':'group1',isGroup1Active?'bg2':'bg1',isGroup1Active?'fg2':'fg1'); }
+        function changeIntervalMode(modeVal) { currentIntervalIdx=modeVal-1; if(slideInterval)clearInterval(slideInterval); slideInterval=setInterval(goToNextSlide,stepSeconds[currentIntervalIdx]*1000); }
+
+        applyMergedEvents();
+        syncDriveData();
+    </script>
+</body>
+</html>
